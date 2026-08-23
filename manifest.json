@@ -1,0 +1,24 @@
+{
+  "name": "JobReady Community",
+  "short_name": "JobReady",
+  "description": "Career-building ecosystem for students, jobseekers, freelancers, and aspiring founders.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d2446",
+  "theme_color": "#0d2446",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/img/logo_sm.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/logo_lg.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
