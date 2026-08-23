@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initNavbar();
   initAudioPlayer();
   initRoadmapTabs();
@@ -386,7 +387,7 @@ function initBookingModal() {
       e.preventDefault();
       const name = document.getElementById('bookName')?.value.trim();
       const phone = document.getElementById('bookPhone')?.value.trim();
-      const timeSlot = document.getElementById('bookTimeSlot')?.value;
+      const goal = document.getElementById('bookGoal')?.value.trim() || 'General Counseling & Mentorship';
 
       if (!name || !phone) {
         showToast('Please fill in your name and WhatsApp phone number.', 'warning');
@@ -395,7 +396,7 @@ function initBookingModal() {
 
       // Format WhatsApp message
       const textMessage = encodeURIComponent(
-        `Hi JobReady Team! I would like to schedule my Free Career Counseling Session.\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Category:* ${selectedStage}\n*Preferred Slot:* ${timeSlot}`
+        `Hi JobReady Team! I would like to schedule my Free Career Counseling Session.\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Stage:* ${selectedStage}\n*Background / Goal:* ${goal}`
       );
       const waUrl = `https://wa.me/919112662357?text=${textMessage}`;
 
@@ -411,12 +412,12 @@ function initBookingModal() {
       // Show confirmation & option to open WhatsApp
       if (window.Swal) {
         Swal.fire({
-          title: 'Session Requested!',
-          html: `Thank you <strong>${name}</strong>. Our senior mentor will contact you to confirm your slot (${timeSlot}).<br><br>Want an instant confirmation?`,
+          title: 'Counseling Requested!',
+          html: `Thank you <strong>${name}</strong>. Our senior mentor will review your profile (${selectedStage}) and contact you on WhatsApp.<br><br>Want an instant confirmation?`,
           icon: 'success',
           showCancelButton: true,
-          confirmButtonColor: '#00c48c',
-          cancelButtonColor: '#0d2446',
+          confirmButtonColor: '#f05736',
+          cancelButtonColor: '#304974',
           confirmButtonText: '<i class="fab fa-whatsapp me-2"></i> Confirm on WhatsApp',
           cancelButtonText: 'Done'
         }).then((res) => {
@@ -471,7 +472,7 @@ function initLoginModal() {
           title: 'Portal Access',
           text: `A secure login link has been sent to ${email}. Please check your email or WhatsApp to proceed.`,
           icon: 'info',
-          confirmButtonColor: '#0d2446',
+          confirmButtonColor: '#304974',
           confirmButtonText: 'Great, thanks!'
         });
       } else {
@@ -513,7 +514,7 @@ function initContactForm() {
         title: 'Message Sent!',
         text: `Thank you ${name}. Our team will get back to you within 24 hours.`,
         icon: 'success',
-        confirmButtonColor: '#0d2446',
+        confirmButtonColor: '#304974',
         showCancelButton: true,
         confirmButtonText: '<i class="fab fa-whatsapp me-2"></i> Chat on WhatsApp',
         cancelButtonText: 'Close'
@@ -573,10 +574,10 @@ function showToast(message, type = 'info') {
 
   const toast = document.createElement('div');
   const bgColors = {
-    success: '#00c48c',
-    warning: '#ff6b35',
-    error: '#ef4444',
-    info: '#0d2446'
+    success: '#f05736',
+    warning: '#e67e22',
+    error: '#e74c3c',
+    info: '#304974'
   };
 
   toast.style.cssText = `
@@ -612,3 +613,86 @@ function showToast(message, type = 'info') {
     setTimeout(() => toast.remove(), 300);
   }, 4000);
 }
+
+/* ==========================================================================
+   9. Day & Night Mode Theme Switcher
+   ========================================================================== */
+function initThemeToggle() {
+  const toggleBtn = document.getElementById('themeToggleBtn');
+  const toggleBtnMobile = document.getElementById('themeToggleBtnMobile');
+  const navbarLogo = document.getElementById('navbarLogo');
+  const metaThemeColor = document.getElementById('metaThemeColor');
+
+  // Detect current theme or retrieve saved preference
+  function getCurrentTheme() {
+    return document.documentElement.getAttribute('data-theme') || 'dark';
+  }
+
+  function applyTheme(theme, isUserAction = false) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-bs-theme', theme);
+
+    // Update navbar logo based on theme
+    if (navbarLogo) {
+      if (theme === 'light') {
+        navbarLogo.src = 'assets/img/logo.svg';
+      } else {
+        navbarLogo.src = 'assets/img/logo_dark.svg';
+      }
+    }
+
+    // Update mobile status bar theme color
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', theme === 'light' ? '#ffffff' : '#070b14');
+    }
+
+    // Update aria labels and tooltips
+    const label = theme === 'light' 
+      ? 'Currently in Day Mode (Light). Click for Night Mode (Dark).' 
+      : 'Currently in Night Mode (Dark). Click for Day Mode (Light).';
+    
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-label', label);
+      toggleBtn.setAttribute('title', label);
+    }
+    if (toggleBtnMobile) {
+      toggleBtnMobile.setAttribute('aria-label', label);
+      toggleBtnMobile.setAttribute('title', label);
+    }
+
+    // Persist user selection in localStorage
+    try {
+      localStorage.setItem('jobready_theme', theme);
+    } catch (e) {}
+  }
+
+  function toggleTheme() {
+    const currentTheme = getCurrentTheme();
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    applyTheme(newTheme, true);
+  }
+
+  // Bind desktop and mobile toggle triggers
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', toggleTheme);
+  }
+  if (toggleBtnMobile) {
+    toggleBtnMobile.addEventListener('click', toggleTheme);
+  }
+
+  // Initialize theme on start
+  const initialTheme = getCurrentTheme();
+  applyTheme(initialTheme, false);
+
+  // Listen to OS system color scheme changes if user hasn't explicitly set preference
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('jobready_theme')) {
+        applyTheme(e.matches ? 'light' : 'dark', false);
+      }
+    });
+  }
+}
+
+
+

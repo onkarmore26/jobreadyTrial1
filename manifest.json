@@ -4,8 +4,8 @@
   "description": "Career-building ecosystem for students, jobseekers, freelancers, and aspiring founders.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0d2446",
-  "theme_color": "#0d2446",
+  "background_color": "#304974",
+  "theme_color": "#304974",
   "orientation": "portrait",
   "icons": [
     {
