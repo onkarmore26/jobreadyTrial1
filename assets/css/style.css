@@ -737,6 +737,37 @@ img {
   padding: 16px 15px;
 }
 
+.mega-badge-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  line-height: 1.2;
+}
+
+.mega-badge-tag.accent {
+  background: rgba(240, 87, 54, 0.18);
+  color: #ff7455 !important;
+  border: 1px solid rgba(240, 87, 54, 0.4);
+}
+
+.mega-badge-tag.primary {
+  background: rgba(48, 73, 116, 0.35);
+  color: #93c5fd !important;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+}
+
+.mega-badge-tag.success {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(110, 231, 183, 0.4);
+}
+
 .mega-tech-title {
   font-family: var(--font-display);
   font-size: 0.875rem;
@@ -893,6 +924,24 @@ img {
 [data-theme="light"] .mega-tech-sidebar {
   background: #f1f5f9;
   border-color: rgba(48, 73, 116, 0.12);
+}
+
+[data-theme="light"] .mega-badge-tag.accent {
+  background: #fff0ec;
+  color: #d9381e !important;
+  border-color: rgba(240, 87, 54, 0.4);
+}
+
+[data-theme="light"] .mega-badge-tag.primary {
+  background: #eff6ff;
+  color: #1d4ed8 !important;
+  border-color: rgba(29, 78, 216, 0.3);
+}
+
+[data-theme="light"] .mega-badge-tag.success {
+  background: #ecfdf5;
+  color: #047857 !important;
+  border-color: rgba(4, 120, 87, 0.3);
 }
 
 [data-theme="light"] .mega-tech-title {
