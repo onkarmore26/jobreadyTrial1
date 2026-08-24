@@ -1270,30 +1270,12 @@ img {
   gap: 6px;
   transition: all 0.2s ease;
   cursor: pointer;
-  border: none;
-}
-
-.audio-lang-choice.choice-en {
-  background: #1e293b !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-}
-
-.audio-lang-choice.choice-en:hover {
-  background: #334155 !important;
-  border-color: rgba(255, 255, 255, 0.4) !important;
-  color: #ffffff !important;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
-
-.audio-lang-choice.choice-hi {
   background: linear-gradient(135deg, var(--accent) 0%, #d94323 100%) !important;
   color: #ffffff !important;
   border: 1px solid rgba(240, 87, 54, 0.5) !important;
 }
 
-.audio-lang-choice.choice-hi:hover {
+.audio-lang-choice:hover {
   background: linear-gradient(135deg, #ff856b 0%, #eb4f2f 100%) !important;
   border-color: #ff856b !important;
   color: #ffffff !important;
