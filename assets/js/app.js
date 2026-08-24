@@ -51,9 +51,36 @@ function initNavbar() {
     });
   });
 
+  // Mobile mega-menu accordion toggle
+  const megaDropdowns = document.querySelectorAll('.dropdown-mega');
+  megaDropdowns.forEach((dropdown) => {
+    const toggle = dropdown.querySelector('.dropdown-toggle-custom');
+    toggle?.addEventListener('click', (e) => {
+      if (window.innerWidth < 992) {
+        e.preventDefault();
+        const isOpen = dropdown.classList.contains('show');
+        megaDropdowns.forEach(d => d.classList.remove('show'));
+        if (!isOpen) dropdown.classList.add('show');
+      }
+    });
+  });
+
+  // Mega-menu links click handler (close mobile collapse and smooth navigate)
+  const megaLinks = document.querySelectorAll('.mega-menu-panel a');
+  megaLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (window.bootstrap && mobileNav && mobileNav.classList.contains('show')) {
+        const bsCollapse = bootstrap.Collapse.getInstance(mobileNav);
+        bsCollapse?.hide();
+      }
+    });
+  });
+
   // Mobile nav auto close on link click
   navLinks.forEach((link) => {
     link.addEventListener('click', () => {
+      if (window.innerWidth >= 992) return;
+      if (link.classList.contains('dropdown-toggle-custom')) return;
       if (window.bootstrap && mobileNav && mobileNav.classList.contains('show')) {
         const bsCollapse = bootstrap.Collapse.getInstance(mobileNav);
         bsCollapse?.hide();
