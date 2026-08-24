@@ -32,24 +32,93 @@ function initNavbar() {
     }
   });
 
-  // Mobile mega-menu accordion toggle
+  // Robust Mega-Menu Hover & Interaction Controller
   const megaDropdowns = document.querySelectorAll('.dropdown-mega');
+  let megaCloseTimer = null;
+
+  function closeAllMegaMenus() {
+    megaDropdowns.forEach((d) => d.classList.remove('show'));
+  }
+
+  function openMegaMenu(dropdown) {
+    if (megaCloseTimer) {
+      clearTimeout(megaCloseTimer);
+      megaCloseTimer = null;
+    }
+    megaDropdowns.forEach((d) => {
+      if (d !== dropdown) d.classList.remove('show');
+    });
+    dropdown.classList.add('show');
+  }
+
+  function startMegaCloseTimer() {
+    if (megaCloseTimer) clearTimeout(megaCloseTimer);
+    megaCloseTimer = setTimeout(() => {
+      closeAllMegaMenus();
+    }, 200);
+  }
+
+  function cancelMegaCloseTimer() {
+    if (megaCloseTimer) {
+      clearTimeout(megaCloseTimer);
+      megaCloseTimer = null;
+    }
+  }
+
   megaDropdowns.forEach((dropdown) => {
     const toggle = dropdown.querySelector('.dropdown-toggle-custom');
-    toggle?.addEventListener('click', (e) => {
-      if (window.innerWidth < 992) {
-        e.preventDefault();
-        const isOpen = dropdown.classList.contains('show');
-        megaDropdowns.forEach(d => d.classList.remove('show'));
-        if (!isOpen) dropdown.classList.add('show');
+    const panel = dropdown.querySelector('.mega-menu-panel');
+
+    // Desktop hover entering dropdown or heading
+    dropdown.addEventListener('mouseenter', () => {
+      if (window.innerWidth >= 992) {
+        openMegaMenu(dropdown);
       }
     });
+
+    dropdown.addEventListener('mouseleave', () => {
+      if (window.innerWidth >= 992) {
+        startMegaCloseTimer();
+      }
+    });
+
+    panel?.addEventListener('mouseenter', () => {
+      if (window.innerWidth >= 992) {
+        cancelMegaCloseTimer();
+      }
+    });
+
+    panel?.addEventListener('mouseleave', () => {
+      if (window.innerWidth >= 992) {
+        startMegaCloseTimer();
+      }
+    });
+
+    // Click toggle (Both desktop & mobile)
+    toggle?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = dropdown.classList.contains('show');
+      if (isOpen) {
+        dropdown.classList.remove('show');
+      } else {
+        openMegaMenu(dropdown);
+      }
+    });
+  });
+
+  // Global click outside to close open menus
+  document.addEventListener('click', (e) => {
+    if (!navbar?.contains(e.target)) {
+      closeAllMegaMenus();
+    }
   });
 
   // Mega-menu links click handler (close mobile collapse and smooth navigate)
   const megaLinks = document.querySelectorAll('.mega-menu-panel a');
   megaLinks.forEach((link) => {
     link.addEventListener('click', () => {
+      closeAllMegaMenus();
       if (window.bootstrap && mobileNav && mobileNav.classList.contains('show')) {
         const bsCollapse = bootstrap.Collapse.getInstance(mobileNav);
         bsCollapse?.hide();
