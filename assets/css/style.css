@@ -569,7 +569,7 @@ img {
   max-width: 94vw;
 }
 
-/* Desktop Hover & Open States (Smoothly goes back to normal when closed) */
+/* Desktop Hover & Open States (Illuminates in vibrant coral/orange when reading menu) */
 @media (min-width: 992px) {
   .dropdown-mega:hover .mega-menu-panel,
   .dropdown-mega .mega-menu-panel:hover {
@@ -581,14 +581,14 @@ img {
 
   .dropdown-mega:hover .dropdown-toggle-custom,
   .dropdown-mega.show .dropdown-toggle-custom {
-    color: #ffffff !important;
-    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #ff7455 !important;
+    background-color: rgba(240, 87, 54, 0.14) !important;
   }
 
   .dropdown-mega:hover .nav-chevron-icon,
   .dropdown-mega.show .nav-chevron-icon {
     transform: rotate(180deg);
-    color: var(--accent);
+    color: #ff7455 !important;
   }
 }
 
@@ -744,9 +744,16 @@ img {
   box-shadow: 0 24px 60px -12px rgba(48, 73, 116, 0.16), 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
-[data-theme="light"] .dropdown-mega:hover .dropdown-toggle-custom {
-  color: #0f172a !important;
-  background-color: rgba(48, 73, 116, 0.06);
+[data-theme="light"] .dropdown-mega:hover .dropdown-toggle-custom,
+[data-theme="light"] .dropdown-mega.show .dropdown-toggle-custom {
+  color: #d9381e !important;
+  background-color: rgba(240, 87, 54, 0.10) !important;
+}
+
+[data-theme="light"] .dropdown-mega:hover .nav-chevron-icon,
+[data-theme="light"] .dropdown-mega.show .nav-chevron-icon {
+  transform: rotate(180deg);
+  color: #d9381e !important;
 }
 
 [data-theme="light"] .mega-menu-badge {
