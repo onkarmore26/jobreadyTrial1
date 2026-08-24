@@ -30,25 +30,6 @@ function initNavbar() {
     } else {
       navbar?.classList.remove('scrolled');
     }
-
-    // ScrollSpy active link detection
-    let currentSectionId = '';
-    const scrollPosition = window.scrollY + 120;
-
-    sections.forEach((section) => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      if (scrollPosition >= top && scrollPosition < top + height) {
-        currentSectionId = section.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach((link) => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${currentSectionId}`) {
-        link.classList.add('active');
-      }
-    });
   });
 
   // Mobile mega-menu accordion toggle

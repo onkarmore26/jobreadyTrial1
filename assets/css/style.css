@@ -501,10 +501,17 @@ img {
   background-color: rgba(255, 255, 255, 0.07);
 }
 
-.nav-link-custom.active {
+.nav-link-custom.active:not(.dropdown-toggle-custom) {
   color: #ffffff !important;
   background-color: rgba(240, 87, 54, 0.15);
   border-color: rgba(240, 87, 54, 0.25);
+}
+
+/* Dropdown toggles should never retain sticky active rings on scroll */
+.dropdown-toggle-custom,
+.dropdown-toggle-custom.active {
+  background-color: transparent !important;
+  border-color: transparent !important;
 }
 
 /* ==========================================================================
@@ -525,6 +532,7 @@ img {
   align-items: center;
   gap: 7px;
   cursor: pointer;
+  border: 1px solid transparent !important;
 }
 
 .nav-chevron-icon {
@@ -561,7 +569,7 @@ img {
   max-width: 94vw;
 }
 
-/* Desktop Hover Trigger */
+/* Desktop Hover & Open States (Smoothly goes back to normal when closed) */
 @media (min-width: 992px) {
   .dropdown-mega:hover .mega-menu-panel,
   .dropdown-mega .mega-menu-panel:hover {
@@ -571,12 +579,14 @@ img {
     transform: translateY(0);
   }
 
-  .dropdown-mega:hover .dropdown-toggle-custom {
+  .dropdown-mega:hover .dropdown-toggle-custom,
+  .dropdown-mega.show .dropdown-toggle-custom {
     color: #ffffff !important;
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.08) !important;
   }
 
-  .dropdown-mega:hover .nav-chevron-icon {
+  .dropdown-mega:hover .nav-chevron-icon,
+  .dropdown-mega.show .nav-chevron-icon {
     transform: rotate(180deg);
     color: var(--accent);
   }
@@ -2228,10 +2238,17 @@ img {
   background-color: rgba(48, 73, 116, 0.06);
 }
 
-[data-theme="light"] .nav-link-custom.active {
+[data-theme="light"] .nav-link-custom.active:not(.dropdown-toggle-custom) {
   color: #d9381e !important;
   background-color: rgba(240, 87, 54, 0.10);
   border-color: rgba(240, 87, 54, 0.22);
+}
+
+[data-theme="light"] .dropdown-toggle-custom,
+[data-theme="light"] .dropdown-toggle-custom.active {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: #334155 !important;
 }
 
 [data-theme="light"] .text-theme-nav {
