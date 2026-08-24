@@ -515,7 +515,7 @@ img {
 }
 
 @media (min-width: 992px) {
-  .site-navbar .container {
+  .dropdown-mega {
     position: relative;
   }
 }
@@ -540,10 +540,10 @@ img {
   pointer-events: none;
   position: absolute;
   top: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%) translateY(8px);
-  width: 720px;
-  max-width: 94vw;
+  left: 0;
+  transform: translateY(8px);
+  width: 700px;
+  max-width: 92vw;
   background: rgba(11, 17, 32, 0.96);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -557,8 +557,8 @@ img {
 }
 
 .mega-menu-wide {
-  width: 820px;
-  max-width: 96vw;
+  width: 780px;
+  max-width: 94vw;
 }
 
 /* Desktop Hover Trigger */
@@ -568,7 +568,7 @@ img {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
 
   .dropdown-mega:hover .dropdown-toggle-custom {
