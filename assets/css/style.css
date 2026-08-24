@@ -436,19 +436,20 @@ img {
    Header & Sticky Glass Navigation
    ========================================================================== */
 .top-notice-bar {
-  background-color: rgba(7, 11, 20, 0.85);
+  background-color: rgba(7, 11, 20, 0.45);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 0.8125rem;
   padding: 8px 0;
-  border-bottom: 1px solid var(--border-glass);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   position: relative;
   z-index: 1040;
+  transition: var(--transition-normal);
 }
 
 .top-notice-bar a {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
   transition: var(--transition-fast);
 }
@@ -462,19 +463,21 @@ img {
   top: 0;
   width: 100%;
   z-index: 1030;
-  background-color: rgba(7, 11, 20, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-glass);
-  transition: var(--transition-normal);
-  padding: 14px 0;
+  background-color: rgba(7, 11, 20, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background-color 0.35s ease, padding 0.3s ease, box-shadow 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+  padding: 16px 0;
 }
 
 .site-navbar.scrolled {
-  padding: 10px 0;
-  background-color: rgba(7, 11, 20, 0.92);
-  border-bottom-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  padding: 11px 0;
+  background-color: rgba(7, 11, 20, 0.75);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
 
 .navbar-brand-logo {
@@ -486,16 +489,22 @@ img {
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 0.9375rem;
-  color: var(--text-muted) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
   padding: 8px 16px !important;
   border-radius: var(--radius-pill);
   transition: var(--transition-fast);
+  border: 1px solid transparent;
 }
 
-.nav-link-custom:hover,
+.nav-link-custom:hover {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
 .nav-link-custom.active {
-  color: var(--text-white) !important;
-  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff !important;
+  background-color: rgba(240, 87, 54, 0.15);
+  border-color: rgba(240, 87, 54, 0.25);
 }
 
 /* ==========================================================================
@@ -1895,37 +1904,50 @@ img {
   color: #ffffff !important;
 }
 
-/* Light Topbar & Navbar */
+/* Light Topbar & Navbar - Harmonious & Sleek */
 [data-theme="light"] .top-notice-bar {
-  background-color: #101c30;
-  color: rgba(255, 255, 255, 0.85);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(234, 242, 250, 0.55);
+  color: #475569;
+  border-bottom: 1px solid rgba(48, 73, 116, 0.08);
 }
 
 [data-theme="light"] .top-notice-bar a {
-  color: rgba(255, 255, 255, 0.85);
+  color: #334155;
+}
+
+[data-theme="light"] .top-notice-bar a:hover {
+  color: var(--accent);
 }
 
 [data-theme="light"] .site-navbar {
-  background-color: rgba(234, 242, 250, 0.88);
-  border-bottom: 1px solid rgba(48, 73, 116, 0.1);
-  box-shadow: 0 4px 20px rgba(48, 73, 116, 0.04);
+  background-color: rgba(234, 242, 250, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(48, 73, 116, 0.06);
+  box-shadow: none;
 }
 
 [data-theme="light"] .site-navbar.scrolled {
-  background-color: rgba(234, 242, 250, 0.96);
+  background-color: rgba(234, 242, 250, 0.78);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
   border-bottom-color: rgba(48, 73, 116, 0.14);
-  box-shadow: 0 8px 30px rgba(48, 73, 116, 0.08);
+  box-shadow: 0 8px 25px -8px rgba(48, 73, 116, 0.12);
 }
 
 [data-theme="light"] .nav-link-custom {
-  color: #1e293b !important;
+  color: #334155 !important;
 }
 
-[data-theme="light"] .nav-link-custom:hover,
+[data-theme="light"] .nav-link-custom:hover {
+  color: #0f172a !important;
+  background-color: rgba(48, 73, 116, 0.06);
+}
+
 [data-theme="light"] .nav-link-custom.active {
-  color: #f05736 !important;
-  background-color: rgba(240, 87, 54, 0.08);
+  color: #d9381e !important;
+  background-color: rgba(240, 87, 54, 0.10);
+  border-color: rgba(240, 87, 54, 0.22);
 }
 
 [data-theme="light"] .text-theme-nav {
@@ -2345,21 +2367,6 @@ img {
 }
 
 
-
-/* Light Mode Top Notice Bar */
-[data-theme="light"] .top-notice-bar {
-  background-color: rgba(234, 242, 250, 0.9);
-  border-bottom-color: rgba(48, 73, 116, 0.12);
-  color: #475569;
-}
-
-[data-theme="light"] .top-notice-bar a {
-  color: #334155;
-}
-
-[data-theme="light"] .top-notice-bar a:hover {
-  color: var(--accent);
-}
 
 /* Footer remains deep midnight navy in both modes for high-end tech aesthetic */
 .site-footer {
