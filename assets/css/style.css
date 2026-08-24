@@ -303,10 +303,12 @@ img {
 
 .badge-pill-accent,
 .badge-pill-coral {
-  background-color: rgba(240, 87, 54, 0.12);
-  color: #ff7455;
-  border: 1px solid rgba(240, 87, 54, 0.3);
-  box-shadow: 0 0 20px -3px rgba(240, 87, 54, 0.2);
+  background-color: rgba(240, 87, 54, 0.15);
+  color: #ff856b;
+  border: 1px solid rgba(240, 87, 54, 0.38);
+  box-shadow: 0 0 20px -3px rgba(240, 87, 54, 0.3);
+  font-weight: 750;
+  letter-spacing: 0.06em;
 }
 
 .badge-pill-navy {
@@ -549,12 +551,12 @@ img {
 
 .hero-subtitle-tag {
   display: block;
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  font-weight: 600;
-  color: #ff7455;
-  letter-spacing: 0.15em;
+  font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+  font-weight: 750;
+  color: #ff7d60;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .hero-lead {
@@ -1931,6 +1933,20 @@ img {
 }
 
 /* Light Hero Section */
+[data-theme="light"] .badge-pill-accent,
+[data-theme="light"] .badge-pill-coral {
+  background-color: #fff0ec;
+  color: #d9381e !important;
+  border: 1px solid rgba(240, 87, 54, 0.45);
+  box-shadow: 0 2px 12px rgba(240, 87, 54, 0.16);
+  font-weight: 750;
+}
+
+[data-theme="light"] .hero-subtitle-tag {
+  color: #d9381e;
+  font-weight: 750;
+}
+
 [data-theme="light"] .hero-title {
   color: #090e17;
 }
