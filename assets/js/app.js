@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBookingModal();
   initLoginModal();
   initContactForm();
+  initAiKnowledgeHub();
   initScrollAnimations();
 });
 
@@ -456,10 +457,19 @@ function initBookingModal() {
       const modalPlanTitle = document.getElementById('modalPlanTitle');
       if (modalPlanTitle) modalPlanTitle.textContent = planName;
 
+      // If clicked from inside AI Knowledge Modal or any other open modal, close it first
+      const aiModalEl = document.getElementById('aiKnowledgeModal');
+      if (aiModalEl && aiModalEl.classList.contains('show') && window.bootstrap) {
+        const aiModal = bootstrap.Modal.getInstance(aiModalEl);
+        aiModal?.hide();
+      }
+
       if (window.bootstrap) {
         const modalEl = document.getElementById('bookingModal');
         const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
-        modal.show();
+        setTimeout(() => {
+          modal.show();
+        }, 120);
       }
     });
   });
@@ -775,6 +785,97 @@ function initThemeToggle() {
     });
   }
 }
+
+/* ==========================================================================
+   10. Robotic AI Knowledge Hub & Search Engine
+   ========================================================================== */
+function initAiKnowledgeHub() {
+  const modalEl = document.getElementById('aiKnowledgeModal');
+  const searchInput = document.getElementById('aiKnowledgeSearchInput');
+  const clearBtn = document.getElementById('aiSearchClearBtn');
+  const catPills = document.querySelectorAll('.ai-cat-pill');
+  const faqItems = document.querySelectorAll('.ai-faq-item');
+  const emptyState = document.getElementById('aiFaqEmptyState');
+
+  if (!modalEl) return;
+
+  // Auto focus search input on modal show
+  modalEl.addEventListener('shown.bs.modal', () => {
+    searchInput?.focus();
+  });
+
+  let currentCategory = 'all';
+
+  function filterFaqs() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    if (query.length > 0) {
+      clearBtn?.classList.remove('d-none');
+    } else {
+      clearBtn?.classList.add('d-none');
+    }
+
+    faqItems.forEach((item) => {
+      const category = item.getAttribute('data-category') || 'all';
+      const text = item.textContent.toLowerCase();
+
+      const matchesCat = currentCategory === 'all' || category === currentCategory;
+      const matchesQuery = query === '' || text.includes(query);
+
+      if (matchesCat && matchesQuery) {
+        item.classList.remove('d-none');
+        visibleCount++;
+        // If user searched a query, automatically expand matching items for immediate answer
+        if (query.length >= 2) {
+          const collapse = item.querySelector('.accordion-collapse');
+          const btn = item.querySelector('.accordion-button');
+          collapse?.classList.add('show');
+          btn?.classList.remove('collapsed');
+        }
+      } else {
+        item.classList.add('d-none');
+      }
+    });
+
+    if (emptyState) {
+      if (visibleCount === 0) {
+        emptyState.classList.remove('d-none');
+      } else {
+        emptyState.classList.add('d-none');
+      }
+    }
+  }
+
+  searchInput?.addEventListener('input', filterFaqs);
+
+  clearBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    filterFaqs();
+    searchInput?.focus();
+  });
+
+  catPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      catPills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentCategory = pill.getAttribute('data-category') || 'all';
+      filterFaqs();
+    });
+  });
+
+  // Open Chatbot trigger inside AI modal
+  const triggerChatbotBtn = document.getElementById('btnOpenAiChatFromModal');
+  triggerChatbotBtn?.addEventListener('click', () => {
+    const modal = bootstrap.Modal.getInstance(modalEl);
+    modal?.hide();
+    const chatTrigger = document.querySelector('.dxrad-chat-trigger, #chat-bubble-toggle, [aria-label="Open Chat"]');
+    if (chatTrigger) {
+      chatTrigger.click();
+    }
+  });
+}
+
 
 
 

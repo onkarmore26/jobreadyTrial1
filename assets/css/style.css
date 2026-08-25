@@ -2981,6 +2981,14 @@ img {
   margin: 1.25rem auto;
 }
 
+#bookingModal {
+  z-index: 1075 !important;
+}
+
+#loginModal {
+  z-index: 1075 !important;
+}
+
 .modal-custom .modal-content {
   border: 1px solid var(--border-glass-bright);
   background-color: #0b1120;
@@ -3045,6 +3053,357 @@ img {
   display: block;
   color: #ffffff;
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   Robotic AI Trigger Button System
+   ========================================================================== */
+.btn-ai-robot-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: rgba(16, 25, 46, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(240, 87, 54, 0.45);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 0 20px rgba(240, 87, 54, 0.25);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+  text-decoration: none !important;
+}
+
+.btn-ai-robot-trigger:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: var(--accent);
+  background: rgba(22, 35, 64, 0.95);
+  box-shadow: 0 14px 35px -4px rgba(0, 0, 0, 0.75), 0 0 30px rgba(240, 87, 54, 0.45);
+}
+
+.robot-icon-wrap {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, #d94323 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 0 16px rgba(240, 87, 54, 0.6);
+  flex-shrink: 0;
+}
+
+.robot-glow-ring {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(240, 87, 54, 0.8);
+  animation: pulseConnectRing 2s infinite;
+}
+
+.robot-text-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.robot-label {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.robot-sub {
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.robot-sparkle {
+  color: #fbbf24;
+  font-size: 0.95rem;
+  margin-left: 6px;
+  animation: livePulse 2.5s infinite;
+}
+
+/* Floating Connect Robot Extension */
+.floating-robot-trigger {
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   AI Knowledge Hub & Search Window Modal (#aiKnowledgeModal)
+   ========================================================================== */
+.modal-ai-hub .modal-dialog {
+  max-width: 960px;
+  width: 92vw;
+  margin: 1.5rem auto;
+}
+
+.modal-ai-hub .modal-content {
+  background: rgba(11, 17, 32, 0.98);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.9), 0 0 45px rgba(240, 87, 54, 0.25);
+  overflow: hidden;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-ai-hub .modal-header {
+  background: rgba(16, 25, 46, 0.8);
+  border-bottom: 1px solid var(--border-glass);
+  padding: 18px 24px 14px 24px;
+}
+
+/* AI Live Search Input */
+.ai-search-box-wrap {
+  position: relative;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.ai-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  color: #ff7455;
+  font-size: 0.95rem;
+}
+
+.ai-search-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-pill);
+  padding: 12px 42px 12px 44px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: #ffffff;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.ai-search-input:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(240, 87, 54, 0.35);
+}
+
+.ai-search-clear-btn {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Category Filter Pills */
+.ai-category-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-top: 10px;
+  scrollbar-width: none;
+}
+
+.ai-category-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.ai-cat-pill {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-fast);
+}
+
+.ai-cat-pill:hover,
+.ai-cat-pill.active {
+  background: rgba(240, 87, 54, 0.18);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Modal Body 2-Column Split */
+.modal-ai-hub .modal-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+
+.ai-faq-accordion .accordion-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md) !important;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.ai-faq-accordion .accordion-button {
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.90rem;
+  font-weight: 700;
+  padding: 12px 16px;
+  box-shadow: none;
+}
+
+.ai-faq-accordion .accordion-button:not(.collapsed) {
+  background: rgba(240, 87, 54, 0.10);
+  color: #ff8e75;
+}
+
+.ai-faq-accordion .accordion-body {
+  padding: 12px 16px 14px 16px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  border-top: 1px solid var(--border-glass);
+}
+
+.ai-company-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass-bright);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.ai-stat-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+}
+
+.ai-stat-badge i {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.ai-stat-badge-text {
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  line-height: 1.35;
+}
+
+/* Day Mode (Light Theme) Overrides for AI Knowledge Hub */
+[data-theme="light"] .btn-ai-robot-trigger {
+  background: #ffffff;
+  border-color: rgba(240, 87, 54, 0.5);
+  box-shadow: 0 8px 24px rgba(48, 73, 116, 0.12), 0 0 20px rgba(240, 87, 54, 0.2);
+}
+
+[data-theme="light"] .btn-ai-robot-trigger:hover {
+  background: #f8fbff;
+}
+
+[data-theme="light"] .robot-label {
+  color: #1e293b;
+}
+
+[data-theme="light"] .robot-sub {
+  color: #64748b;
+}
+
+[data-theme="light"] .modal-ai-hub .modal-content {
+  background: #ffffff;
+  border-color: rgba(48, 73, 116, 0.2);
+  box-shadow: 0 28px 70px rgba(48, 73, 116, 0.25);
+}
+
+[data-theme="light"] .modal-ai-hub .modal-header {
+  background: rgba(48, 73, 116, 0.04);
+  border-bottom-color: rgba(48, 73, 116, 0.12);
+}
+
+[data-theme="light"] .modal-ai-hub .modal-title {
+  color: #1e293b !important;
+}
+
+[data-theme="light"] .ai-search-input {
+  background: #f8fafc;
+  border-color: rgba(48, 73, 116, 0.2);
+  color: #1e293b;
+}
+
+[data-theme="light"] .ai-search-input::placeholder {
+  color: #94a3b8;
+}
+
+[data-theme="light"] .ai-cat-pill {
+  background: #f1f5f9;
+  border-color: rgba(48, 73, 116, 0.14);
+  color: #475569;
+}
+
+[data-theme="light"] .ai-cat-pill.active {
+  background: rgba(240, 87, 54, 0.15);
+  border-color: var(--accent);
+  color: #bf2e10;
+}
+
+[data-theme="light"] .ai-faq-accordion .accordion-item {
+  background: #f8fafc;
+  border-color: rgba(48, 73, 116, 0.14);
+}
+
+[data-theme="light"] .ai-faq-accordion .accordion-button {
+  color: #1e293b;
+}
+
+[data-theme="light"] .ai-faq-accordion .accordion-button:not(.collapsed) {
+  background: rgba(240, 87, 54, 0.10);
+  color: #bf2e10;
+}
+
+[data-theme="light"] .ai-faq-accordion .accordion-body {
+  color: #334155;
+  border-top-color: rgba(48, 73, 116, 0.12);
+}
+
+[data-theme="light"] .ai-company-card {
+  background: #f8fafc;
+  border-color: rgba(48, 73, 116, 0.16);
+}
+
+[data-theme="light"] .ai-stat-badge {
+  background: #ffffff;
+  border-color: rgba(48, 73, 116, 0.12);
+}
+
+[data-theme="light"] .ai-stat-badge-text {
+  color: #334155;
 }
 
 /* Animations */

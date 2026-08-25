@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
   <!-- Custom Design System CSS -->
-  <link rel="stylesheet" href="assets/css/style.css?v=8.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=8.8">
 
   <!-- Favicon & PWA Manifest -->
   <link rel="icon" type="image/svg+xml" href="assets/img/logo_sm.svg">
@@ -1536,6 +1536,21 @@
     <div class="container">
       <div class="row g-5">
         <div class="col-lg-5">
+          <!-- Robotic AI Knowledge & Search Button -->
+          <div class="mb-3">
+            <button type="button" class="btn-ai-robot-trigger" data-bs-toggle="modal" data-bs-target="#aiKnowledgeModal" title="Open AI Knowledge Hub &amp; FAQs">
+              <div class="robot-icon-wrap">
+                <i class="fas fa-robot"></i>
+                <span class="robot-glow-ring"></span>
+              </div>
+              <div class="robot-text-wrap">
+                <span class="robot-label">AI Knowledge &amp; FAQs Hub</span>
+                <span class="robot-sub">Search anything about JobReady • Instant FAQs</span>
+              </div>
+              <span class="robot-sparkle"><i class="fas fa-wand-magic-sparkles"></i></span>
+            </button>
+          </div>
+
           <span class="badge-pill badge-pill-coral mb-3">
             <i class="fas fa-envelope-open-text"></i> Get In Touch
           </span>
@@ -1788,6 +1803,20 @@
 
   <!-- 16. Modern Floating "Let's Connect" Multi-Channel Widget -->
   <aside class="floating-connect-widget" id="floatingConnectWidget" aria-label="Quick Connect Options">
+    <!-- Floating Robotic AI Trigger above Connect Pill -->
+    <div class="floating-robot-trigger">
+      <button type="button" class="btn-ai-robot-trigger" data-bs-toggle="modal" data-bs-target="#aiKnowledgeModal" style="padding: 7px 14px; font-size: 0.8rem;" title="Ask AI / Search FAQs">
+        <div class="robot-icon-wrap" style="width: 28px; height: 28px; font-size: 0.9rem;">
+          <i class="fas fa-robot"></i>
+          <span class="robot-glow-ring"></span>
+        </div>
+        <div class="robot-text-wrap">
+          <span class="robot-label" style="font-size: 0.80rem;">Ask AI / Search</span>
+        </div>
+        <span class="robot-sparkle" style="font-size: 0.75rem;"><i class="fas fa-wand-magic-sparkles"></i></span>
+      </button>
+    </div>
+
     <div class="connect-pill-container">
       <div class="connect-label-wrap">
         <span class="connect-status-pulse" aria-hidden="true"></span>
@@ -1827,12 +1856,210 @@
     </button>
   </div>
 
+  <!-- 18. AI Knowledge Hub & Search Engine Modal (Window with FAQs & Company Info) -->
+  <div class="modal fade modal-custom modal-ai-hub" id="aiKnowledgeModal" tabindex="-1" aria-labelledby="aiKnowledgeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <!-- Window Top Header -->
+        <div class="modal-header d-flex flex-column align-items-start">
+          <div class="d-flex justify-content-between align-items-center w-100 mb-1">
+            <div class="d-flex align-items-center gap-3">
+              <div class="robot-icon-wrap">
+                <i class="fas fa-robot"></i>
+                <span class="robot-glow-ring"></span>
+              </div>
+              <div>
+                <h5 class="modal-title fw-bold text-white mb-0" id="aiKnowledgeModalLabel">JobReady AI Knowledge Hub</h5>
+                <p class="small text-muted mb-0">Search questions, curriculum, fees, and placement models in real time</p>
+              </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <!-- Instant Live Search Bar -->
+          <div class="ai-search-box-wrap">
+            <i class="fas fa-search ai-search-icon"></i>
+            <input type="text" id="aiKnowledgeSearchInput" class="ai-search-input" placeholder="Search questions (e.g. 'fees', 'Phase 1', 'placements', 'freelancing', 'who can join')..." autocomplete="off">
+            <button type="button" class="ai-search-clear-btn d-none" id="aiSearchClearBtn" aria-label="Clear Search"><i class="fas fa-times"></i></button>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="ai-category-pills">
+            <button type="button" class="ai-cat-pill active" data-category="all">All Topics</button>
+            <button type="button" class="ai-cat-pill" data-category="program">3-Phase Framework</button>
+            <button type="button" class="ai-cat-pill" data-category="placement">Live Gigs &amp; Placements</button>
+            <button type="button" class="ai-cat-pill" data-category="eligibility">Eligibility &amp; Costs</button>
+            <button type="button" class="ai-cat-pill" data-category="mentorship">Mentorship &amp; Support</button>
+          </div>
+        </div>
+
+        <!-- Window Main Content: 2 Columns -->
+        <div class="modal-body">
+          <div class="row g-4">
+            <!-- Left Side: Interactive Searchable FAQs -->
+            <div class="col-lg-7">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="small fw-bold text-uppercase text-accent" style="letter-spacing: 0.05em;">
+                  <i class="fas fa-circle-question me-1"></i> Interactive Answers &amp; FAQs
+                </span>
+              </div>
+
+              <div class="accordion ai-faq-accordion" id="aiFaqAccordion">
+                <!-- FAQ 1 -->
+                <div class="accordion-item ai-faq-item" data-category="eligibility">
+                  <h2 class="accordion-header" id="aiFaqH1">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC1" aria-expanded="true" aria-controls="aiFaqC1">
+                      What happens during the Free Career Counseling call?
+                    </button>
+                  </h2>
+                  <div id="aiFaqC1" class="accordion-collapse collapse show" aria-labelledby="aiFaqH1" data-bs-parent="#aiFaqAccordion">
+                    <div class="accordion-body">
+                      During this 30-minute private session, a senior mentor evaluates your educational background, interests, and current career blockers. We outline a personalized 3-phase roadmap suited to your goals and explain how the community will support your execution.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="accordion-item ai-faq-item" data-category="program">
+                  <h2 class="accordion-header" id="aiFaqH2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC2" aria-expanded="false" aria-controls="aiFaqC2">
+                      What is the 3-Phase Transformation model?
+                    </button>
+                  </h2>
+                  <div id="aiFaqC2" class="accordion-collapse collapse" aria-labelledby="aiFaqH2" data-bs-parent="#aiFaqAccordion">
+                    <div class="accordion-body">
+                      <strong>Phase 1 (25 Days):</strong> Psychometric career clarity, habit engine, and customized roadmap.<br>
+                      <strong>Phase 2 (60 Days):</strong> Hands-on AI tool workflows, prompt automation, and developer toolchains.<br>
+                      <strong>Phase 3 (Month 3–12):</strong> Live client projects, paid freelance gigs, or startup incubation with mentor backing.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="accordion-item ai-faq-item" data-category="eligibility">
+                  <h2 class="accordion-header" id="aiFaqH3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC3" aria-expanded="false" aria-controls="aiFaqC3">
+                      Do I need prior technical or coding experience?
+                    </button>
+                  </h2>
+                  <div id="aiFaqC3" class="accordion-collapse collapse" aria-labelledby="aiFaqH3" data-bs-parent="#aiFaqAccordion">
+                    <div class="accordion-body">
+                      Not at all! JobReady offers specialized pathways tailored to diverse backgrounds—whether you come from Commerce, Arts, Management, or Engineering. We teach you modern AI workflows, no-code automation, digital operations, and real-world execution from scratch.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="accordion-item ai-faq-item" data-category="placement">
+                  <h2 class="accordion-header" id="aiFaqH4">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC4" aria-expanded="false" aria-controls="aiFaqC4">
+                      How does Phase 3 live project placement and paid freelancing work?
+                    </button>
+                  </h2>
+                  <div id="aiFaqC4" class="accordion-collapse collapse" aria-labelledby="aiFaqH4" data-bs-parent="#aiFaqAccordion">
+                    <div class="accordion-body">
+                      You are placed onto live project pods with partner companies, startups, or given client briefs. You deliver verified outcomes, earn stipends or freelance fees, and receive verified employer recommendations and direct hiring intros.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="accordion-item ai-faq-item" data-category="mentorship">
+                  <h2 class="accordion-header" id="aiFaqH5">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC5" aria-expanded="false" aria-controls="aiFaqC5">
+                      Is JobReady available online and for all locations?
+                    </button>
+                  </h2>
+                  <div id="aiFaqC5" class="accordion-collapse collapse" aria-labelledby="aiFaqH5" data-bs-parent="#aiFaqAccordion">
+                    <div class="accordion-body">
+                      Yes! JobReady operates nationwide with fully interactive live online mentorship cohorts, daily accountability standups, and digital project reviews. You can join from anywhere with a laptop and internet connection.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="accordion-item ai-faq-item" data-category="eligibility">
+                  <h2 class="accordion-header" id="aiFaqH6">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC6" aria-expanded="false" aria-controls="aiFaqC6">
+                      Who is eligible to join JobReady?
+                    </button>
+                  </h2>
+                  <div id="aiFaqC6" class="accordion-collapse collapse" aria-labelledby="aiFaqH6" data-bs-parent="#aiFaqAccordion">
+                    <div class="accordion-body">
+                      College students (UG/PG/MBA), early-career jobseekers looking to switch into high-demand AI and tech roles, independent freelancers, and aspiring startup builders.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Empty State when search has 0 results -->
+              <div id="aiFaqEmptyState" class="d-none text-center p-4 rounded-3" style="background: rgba(255,255,255,0.03); border: 1px dashed var(--border-glass);">
+                <i class="fas fa-robot text-accent fa-2x mb-2"></i>
+                <h6 class="text-white fw-bold mb-1">Didn't find what you're looking for?</h6>
+                <p class="small text-muted mb-3">Our 24/7 AI Career Assistant can answer any custom question about JobReady!</p>
+                <button type="button" class="btn btn-sm btn-accent" id="btnOpenAiChatFromModal">
+                  <i class="fas fa-comments me-1"></i> Ask AI Assistant Live
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Side: Company Snapshot & Quick Highlights -->
+            <div class="col-lg-5">
+              <div class="ai-company-card">
+                <span class="badge bg-warning text-dark fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                  ⚡ Company Snapshot
+                </span>
+                <h6 class="fw-bold text-white mb-2">What is JobReady?</h6>
+                <p class="small text-muted mb-3" style="font-size: 0.82rem; line-height: 1.55;">
+                  JobReady is a premier career acceleration ecosystem bridging the gap between college degrees and high-paying careers through 1-on-1 mentorship, AI tooling, and live client projects.
+                </p>
+
+                <div class="ai-stat-badge">
+                  <i class="fas fa-bullseye"></i>
+                  <div class="ai-stat-badge-text">
+                    <strong>98.4% Career Clarity:</strong> Individualized psychometric roadmap.
+                  </div>
+                </div>
+
+                <div class="ai-stat-badge">
+                  <i class="fas fa-hand-holding-dollar"></i>
+                  <div class="ai-stat-badge-text">
+                    <strong>Paid Gigs &amp; Stipends:</strong> Real corporate deliverables in Phase 3.
+                  </div>
+                </div>
+
+                <div class="ai-stat-badge">
+                  <i class="fas fa-user-tie"></i>
+                  <div class="ai-stat-badge-text">
+                    <strong>1-on-1 Mentor Reviews:</strong> Direct access to senior industry leaders.
+                  </div>
+                </div>
+
+                <hr class="my-3 border-secondary" style="opacity: 0.25;">
+
+                <button class="btn btn-accent w-100 py-2.5 fw-bold btn-open-booking mb-2" data-plan="AI Knowledge Hub Booking">
+                  <span>Book Free Strategy Session</span>
+                  <i class="fas fa-arrow-right ms-1"></i>
+                </button>
+                <div class="text-center">
+                  <a href="https://wa.me/919112662357" target="_blank" rel="noopener noreferrer" class="small text-muted text-decoration-none" style="font-size: 0.75rem;">
+                    <i class="fab fa-whatsapp text-success me-1"></i> Direct WhatsApp Helpline: +91 91126 62357
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Core Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <!-- Application Controller -->
-  <script src="assets/js/app.js?v=5.2"></script>
+  <script src="assets/js/app.js?v=5.4"></script>
 
   <!-- AI Chatbot Embed -->
   <script src="https://dxrad.in:3006/chatbot/embed.js" data-client-id="11" defer></script>
