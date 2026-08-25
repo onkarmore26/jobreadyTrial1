@@ -369,29 +369,33 @@ function initAudioPlayer() {
 }
 
 /* ==========================================================================
-   3. Interactive 3-Phase Roadmap Tabs
+   3. Interactive 3-Phase Roadmap (100% Static Clean Interactive Tabs)
    ========================================================================== */
 function initRoadmapTabs() {
   const tabBtns = document.querySelectorAll('.roadmap-tab-btn');
   const panels = document.querySelectorAll('.phase-content-panel');
   const phaseSwitchTriggers = document.querySelectorAll('[data-switch-phase]');
 
+  if (!tabBtns.length || !panels.length) return;
+
   function activatePhase(targetPhase) {
-    tabBtns.forEach((b) => {
-      if (b.getAttribute('data-phase') === targetPhase) {
-        b.classList.add('active');
+    // Update Tab Buttons
+    tabBtns.forEach((btn) => {
+      if (btn.getAttribute('data-phase') === targetPhase) {
+        btn.classList.add('active');
       } else {
-        b.classList.remove('active');
+        btn.classList.remove('active');
       }
     });
 
+    // Update Content Panels
     panels.forEach((panel) => {
       if (panel.getAttribute('id') === `phase-${targetPhase}`) {
         panel.classList.add('active');
         const mainCard = panel.querySelector('.roadmap-main-card');
         if (mainCard) {
           mainCard.classList.remove('roadmap-highlight-glow');
-          void mainCard.offsetWidth; // Trigger reflow
+          void mainCard.offsetWidth; // Reflow
           mainCard.classList.add('roadmap-highlight-glow');
         }
       } else {
@@ -400,6 +404,7 @@ function initRoadmapTabs() {
     });
   }
 
+  // Tab Click Handlers
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetPhase = btn.getAttribute('data-phase');
@@ -407,7 +412,7 @@ function initRoadmapTabs() {
     });
   });
 
-  // Floating Badges Click Handlers
+  // External Triggers (Mega-Menu, Bento cards)
   phaseSwitchTriggers.forEach((trigger) => {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
@@ -416,7 +421,7 @@ function initRoadmapTabs() {
 
       const roadmapSection = document.getElementById('program');
       if (roadmapSection) {
-        const topOffset = roadmapSection.offsetTop - 80;
+        const topOffset = roadmapSection.offsetTop - 75;
         window.scrollTo({
           top: topOffset,
           behavior: 'smooth'
