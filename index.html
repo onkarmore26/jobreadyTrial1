@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
   <!-- Custom Design System CSS -->
-  <link rel="stylesheet" href="assets/css/style.css?v=8.8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9.6">
 
   <!-- Favicon & PWA Manifest -->
   <link rel="icon" type="image/svg+xml" href="assets/img/logo_sm.svg">
@@ -1856,197 +1856,548 @@
     </button>
   </div>
 
-  <!-- 18. AI Knowledge Hub & Search Engine Modal (Window with FAQs & Company Info) -->
+  <!-- 18. AI Knowledge Hub & Search Engine Modal (Clean Sidebar + ChatGPT Right Canvas) -->
   <div class="modal fade modal-custom modal-ai-hub" id="aiKnowledgeModal" tabindex="-1" aria-labelledby="aiKnowledgeModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <!-- Window Top Header -->
-        <div class="modal-header d-flex flex-column align-items-start">
-          <div class="d-flex justify-content-between align-items-center w-100 mb-1">
-            <div class="d-flex align-items-center gap-3">
-              <div class="robot-icon-wrap">
-                <i class="fas fa-robot"></i>
-                <span class="robot-glow-ring"></span>
-              </div>
-              <div>
-                <h5 class="modal-title fw-bold text-white mb-0" id="aiKnowledgeModalLabel">JobReady AI Knowledge Hub</h5>
-                <p class="small text-muted mb-0">Search questions, curriculum, fees, and placement models in real time</p>
-              </div>
+        <div class="modal-header d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-3">
+            <div class="robot-icon-wrap">
+              <i class="fas fa-robot"></i>
+              <span class="robot-glow-ring"></span>
             </div>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div>
+              <h5 class="modal-title fw-bold text-white mb-0" id="aiKnowledgeModalLabel">JobReady AI Knowledge Hub</h5>
+              <p class="small text-muted mb-0">Ask questions or explore the 3-phase framework &amp; placement models</p>
+            </div>
           </div>
-
-          <!-- Instant Live Search Bar -->
-          <div class="ai-search-box-wrap">
-            <i class="fas fa-search ai-search-icon"></i>
-            <input type="text" id="aiKnowledgeSearchInput" class="ai-search-input" placeholder="Search questions (e.g. 'fees', 'Phase 1', 'placements', 'freelancing', 'who can join')..." autocomplete="off">
-            <button type="button" class="ai-search-clear-btn d-none" id="aiSearchClearBtn" aria-label="Clear Search"><i class="fas fa-times"></i></button>
-          </div>
-
-          <!-- Category Filter Pills -->
-          <div class="ai-category-pills">
-            <button type="button" class="ai-cat-pill active" data-category="all">All Topics</button>
-            <button type="button" class="ai-cat-pill" data-category="program">3-Phase Framework</button>
-            <button type="button" class="ai-cat-pill" data-category="placement">Live Gigs &amp; Placements</button>
-            <button type="button" class="ai-cat-pill" data-category="eligibility">Eligibility &amp; Costs</button>
-            <button type="button" class="ai-cat-pill" data-category="mentorship">Mentorship &amp; Support</button>
-          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
 
-        <!-- Window Main Content: 2 Columns -->
-        <div class="modal-body">
-          <div class="row g-4">
-            <!-- Left Side: Interactive Searchable FAQs -->
-            <div class="col-lg-7">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="small fw-bold text-uppercase text-accent" style="letter-spacing: 0.05em;">
-                  <i class="fas fa-circle-question me-1"></i> Interactive Answers &amp; FAQs
-                </span>
+        <!-- Window Main Body: Sidebar + Main Canvas -->
+        <div class="modal-body p-0">
+          <div class="ai-hub-layout">
+            <!-- Left Sidebar Navigation -->
+            <aside class="ai-hub-sidebar">
+              <div class="small fw-bold text-uppercase text-muted px-2 mb-2" style="font-size: 0.70rem; letter-spacing: 0.05em;">
+                Navigation
               </div>
+              <nav class="ai-sidebar-nav" id="aiSidebarNav">
+                <button type="button" class="ai-nav-item active" data-target="welcome">
+                  <i class="fas fa-sparkles text-accent"></i>
+                  <span>Ask AI / Home</span>
+                </button>
+                <button type="button" class="ai-nav-item" data-target="overview">
+                  <i class="fas fa-bolt text-warning"></i>
+                  <span>30s Quick Overview</span>
+                </button>
+                <button type="button" class="ai-nav-item" data-target="phases">
+                  <i class="fas fa-road text-primary"></i>
+                  <span>3-Phase Roadmap</span>
+                </button>
+                <button type="button" class="ai-nav-item" data-target="gigs">
+                  <i class="fas fa-briefcase text-success"></i>
+                  <span>Live Projects &amp; Gigs</span>
+                </button>
+                <button type="button" class="ai-nav-item" data-target="eligibility">
+                  <i class="fas fa-user-check text-info"></i>
+                  <span>Who Can Join?</span>
+                </button>
+                <button type="button" class="ai-nav-item" data-target="ats">
+                  <i class="fas fa-file-shield text-warning"></i>
+                  <span>🎯 ATS Resume Scanner</span>
+                </button>
+                <button type="button" class="ai-nav-item" data-target="faqs">
+                  <i class="fas fa-circle-question text-secondary"></i>
+                  <span>Top FAQs &amp; Answers</span>
+                </button>
+                <button type="button" class="ai-nav-item" data-target="mentorship">
+                  <i class="fas fa-comments text-danger"></i>
+                  <span>Mentorship &amp; Support</span>
+                </button>
+              </nav>
 
-              <div class="accordion ai-faq-accordion" id="aiFaqAccordion">
-                <!-- FAQ 1 -->
-                <div class="accordion-item ai-faq-item" data-category="eligibility">
-                  <h2 class="accordion-header" id="aiFaqH1">
-                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC1" aria-expanded="true" aria-controls="aiFaqC1">
-                      What happens during the Free Career Counseling call?
-                    </button>
-                  </h2>
-                  <div id="aiFaqC1" class="accordion-collapse collapse show" aria-labelledby="aiFaqH1" data-bs-parent="#aiFaqAccordion">
-                    <div class="accordion-body">
-                      During this 30-minute private session, a senior mentor evaluates your educational background, interests, and current career blockers. We outline a personalized 3-phase roadmap suited to your goals and explain how the community will support your execution.
-                    </div>
+              <!-- Sidebar Bottom AI Chat Promo -->
+              <div class="ai-sidebar-footer">
+                <button type="button" class="btn-sidebar-chat" id="btnOpenAiChatFromModal">
+                  <i class="fas fa-robot text-accent"></i>
+                  <div class="text-start">
+                    <div class="fw-bold sidebar-chat-title" style="font-size: 0.76rem;">Ask AI Assistant</div>
+                    <div class="text-muted" style="font-size: 0.68rem;">24/7 Live Answers</div>
                   </div>
-                </div>
-
-                <!-- FAQ 2 -->
-                <div class="accordion-item ai-faq-item" data-category="program">
-                  <h2 class="accordion-header" id="aiFaqH2">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC2" aria-expanded="false" aria-controls="aiFaqC2">
-                      What is the 3-Phase Transformation model?
-                    </button>
-                  </h2>
-                  <div id="aiFaqC2" class="accordion-collapse collapse" aria-labelledby="aiFaqH2" data-bs-parent="#aiFaqAccordion">
-                    <div class="accordion-body">
-                      <strong>Phase 1 (25 Days):</strong> Psychometric career clarity, habit engine, and customized roadmap.<br>
-                      <strong>Phase 2 (60 Days):</strong> Hands-on AI tool workflows, prompt automation, and developer toolchains.<br>
-                      <strong>Phase 3 (Month 3–12):</strong> Live client projects, paid freelance gigs, or startup incubation with mentor backing.
-                    </div>
-                  </div>
-                </div>
-
-                <!-- FAQ 3 -->
-                <div class="accordion-item ai-faq-item" data-category="eligibility">
-                  <h2 class="accordion-header" id="aiFaqH3">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC3" aria-expanded="false" aria-controls="aiFaqC3">
-                      Do I need prior technical or coding experience?
-                    </button>
-                  </h2>
-                  <div id="aiFaqC3" class="accordion-collapse collapse" aria-labelledby="aiFaqH3" data-bs-parent="#aiFaqAccordion">
-                    <div class="accordion-body">
-                      Not at all! JobReady offers specialized pathways tailored to diverse backgrounds—whether you come from Commerce, Arts, Management, or Engineering. We teach you modern AI workflows, no-code automation, digital operations, and real-world execution from scratch.
-                    </div>
-                  </div>
-                </div>
-
-                <!-- FAQ 4 -->
-                <div class="accordion-item ai-faq-item" data-category="placement">
-                  <h2 class="accordion-header" id="aiFaqH4">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC4" aria-expanded="false" aria-controls="aiFaqC4">
-                      How does Phase 3 live project placement and paid freelancing work?
-                    </button>
-                  </h2>
-                  <div id="aiFaqC4" class="accordion-collapse collapse" aria-labelledby="aiFaqH4" data-bs-parent="#aiFaqAccordion">
-                    <div class="accordion-body">
-                      You are placed onto live project pods with partner companies, startups, or given client briefs. You deliver verified outcomes, earn stipends or freelance fees, and receive verified employer recommendations and direct hiring intros.
-                    </div>
-                  </div>
-                </div>
-
-                <!-- FAQ 5 -->
-                <div class="accordion-item ai-faq-item" data-category="mentorship">
-                  <h2 class="accordion-header" id="aiFaqH5">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC5" aria-expanded="false" aria-controls="aiFaqC5">
-                      Is JobReady available online and for all locations?
-                    </button>
-                  </h2>
-                  <div id="aiFaqC5" class="accordion-collapse collapse" aria-labelledby="aiFaqH5" data-bs-parent="#aiFaqAccordion">
-                    <div class="accordion-body">
-                      Yes! JobReady operates nationwide with fully interactive live online mentorship cohorts, daily accountability standups, and digital project reviews. You can join from anywhere with a laptop and internet connection.
-                    </div>
-                  </div>
-                </div>
-
-                <!-- FAQ 6 -->
-                <div class="accordion-item ai-faq-item" data-category="eligibility">
-                  <h2 class="accordion-header" id="aiFaqH6">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aiFaqC6" aria-expanded="false" aria-controls="aiFaqC6">
-                      Who is eligible to join JobReady?
-                    </button>
-                  </h2>
-                  <div id="aiFaqC6" class="accordion-collapse collapse" aria-labelledby="aiFaqH6" data-bs-parent="#aiFaqAccordion">
-                    <div class="accordion-body">
-                      College students (UG/PG/MBA), early-career jobseekers looking to switch into high-demand AI and tech roles, independent freelancers, and aspiring startup builders.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Empty State when search has 0 results -->
-              <div id="aiFaqEmptyState" class="d-none text-center p-4 rounded-3" style="background: rgba(255,255,255,0.03); border: 1px dashed var(--border-glass);">
-                <i class="fas fa-robot text-accent fa-2x mb-2"></i>
-                <h6 class="text-white fw-bold mb-1">Didn't find what you're looking for?</h6>
-                <p class="small text-muted mb-3">Our 24/7 AI Career Assistant can answer any custom question about JobReady!</p>
-                <button type="button" class="btn btn-sm btn-accent" id="btnOpenAiChatFromModal">
-                  <i class="fas fa-comments me-1"></i> Ask AI Assistant Live
+                  <i class="fas fa-arrow-right fa-xs ms-auto text-muted"></i>
                 </button>
               </div>
-            </div>
+            </aside>
 
-            <!-- Right Side: Company Snapshot & Quick Highlights -->
-            <div class="col-lg-5">
-              <div class="ai-company-card">
-                <span class="badge bg-warning text-dark fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
-                  ⚡ Company Snapshot
-                </span>
-                <h6 class="fw-bold text-white mb-2">What is JobReady?</h6>
-                <p class="small text-muted mb-3" style="font-size: 0.82rem; line-height: 1.55;">
-                  JobReady is a premier career acceleration ecosystem bridging the gap between college degrees and high-paying careers through 1-on-1 mentorship, AI tooling, and live client projects.
-                </p>
+            <!-- Right Main Area: Canvas + ChatGPT Prompt Box at Bottom -->
+            <div class="ai-hub-main-area">
+              <main class="ai-hub-canvas" id="aiHubCanvas">
+                <!-- Tab 0: Minimalist Clean ChatGPT Canvas (Default) -->
+                <div class="ai-tab-pane active" id="pane-welcome">
+                  <div class="chatgpt-welcome-center">
+                    <div class="chatgpt-welcome-icon">
+                      <i class="fas fa-robot"></i>
+                    </div>
+                    <h4 class="fw-bold mb-1 chatgpt-welcome-heading">How can we help your career today?</h4>
+                    <p class="small mb-4 chatgpt-welcome-sub">Ask anything about JobReady, or choose a topic from the left.</p>
 
-                <div class="ai-stat-badge">
-                  <i class="fas fa-bullseye"></i>
-                  <div class="ai-stat-badge-text">
-                    <strong>98.4% Career Clarity:</strong> Individualized psychometric roadmap.
+                    <!-- Clean Single Prompt Capsule -->
+                    <div class="chatgpt-main-search-wrap">
+                      <div class="chatgpt-input-container">
+                        <i class="fas fa-wand-magic-sparkles text-accent"></i>
+                        <input type="text" class="chatGptSearchInput" placeholder="Ask anything about JobReady..." autocomplete="off">
+                        <button type="button" class="chatGptSendBtn chatgpt-send-circle" title="Ask AI">
+                          <i class="fas fa-arrow-up"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Minimalist Prompt Tags -->
+                    <div class="chatgpt-quick-tags">
+                      <button type="button" class="chatgpt-tag-btn" data-prompt="What is the 3-Phase Transformation?">⚡ 3-Phase Roadmap</button>
+                      <button type="button" class="chatgpt-tag-btn" data-prompt="How do Phase 3 paid gigs work?">💼 Paid Client Gigs</button>
+                      <button type="button" class="chatgpt-tag-btn" data-prompt="Do I need coding experience?">🎓 Who Can Join</button>
+                      <button type="button" class="chatgpt-tag-btn" data-prompt="How does 1-on-1 mentorship work?">🤝 Mentorship</button>
+                    </div>
                   </div>
                 </div>
 
-                <div class="ai-stat-badge">
-                  <i class="fas fa-hand-holding-dollar"></i>
-                  <div class="ai-stat-badge-text">
-                    <strong>Paid Gigs &amp; Stipends:</strong> Real corporate deliverables in Phase 3.
+                <!-- Tab 1: 30s Quick Overview (Non-Default) -->
+                <div class="ai-tab-pane" id="pane-overview">
+                  <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                      <span class="badge bg-warning text-dark fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                        ⚡ Instant Briefing
+                      </span>
+                      <h4 class="fw-bold mb-1">What is JobReady?</h4>
+                      <p class="text-muted small mb-0">From Academic Uncertainty to Confident Industry Professional.</p>
+                    </div>
+                  </div>
+
+                  <div class="ai-highlight-box mb-4">
+                    <p class="mb-2" style="font-size: 0.88rem; line-height: 1.6; color: #cbd5e1;">
+                      Traditional education gives you a degree without market direction. <strong>JobReady</strong> is a premier 3-phase career movement that combines 1-on-1 psychometric counseling, practical AI workflows, and live corporate client deliverables to guarantee real career outcomes.
+                    </p>
+                  </div>
+
+                  <div class="row g-3 mb-4">
+                    <div class="col-sm-4">
+                      <div class="ai-mini-card">
+                        <div class="ai-mini-icon text-accent"><i class="fas fa-compass"></i></div>
+                        <h6 class="fw-bold text-white mb-1" style="font-size: 0.82rem;">1. Clarity First</h6>
+                        <p class="small text-muted mb-0" style="font-size: 0.74rem;">25-day diagnostic profile audit &amp; habit engine reset.</p>
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="ai-mini-card">
+                        <div class="ai-mini-icon text-primary"><i class="fas fa-microchip"></i></div>
+                        <h6 class="fw-bold text-white mb-1" style="font-size: 0.82rem;">2. AI Execution</h6>
+                        <p class="small text-muted mb-0" style="font-size: 0.74rem;">60-day practical prompts, no-code, and toolchains.</p>
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="ai-mini-card">
+                        <div class="ai-mini-icon text-success"><i class="fas fa-rocket"></i></div>
+                        <h6 class="fw-bold text-white mb-1" style="font-size: 0.82rem;">3. Paid Gigs</h6>
+                        <p class="small text-muted mb-0" style="font-size: 0.74rem;">Live partner briefs, stipends, and recruiter intros.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between p-3 rounded-3" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass);">
+                    <div class="small text-white-50">
+                      <i class="fas fa-circle-check text-success me-1"></i> 100% Free 30-Min Diagnostic Call
+                    </div>
+                    <button class="btn btn-accent btn-sm px-3 py-2 fw-bold btn-open-booking" data-plan="AI Hub Overview Session">
+                      <span>Book Strategy Session</span>
+                      <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
                   </div>
                 </div>
 
-                <div class="ai-stat-badge">
-                  <i class="fas fa-user-tie"></i>
-                  <div class="ai-stat-badge-text">
-                    <strong>1-on-1 Mentor Reviews:</strong> Direct access to senior industry leaders.
+                <!-- Tab 2: 3-Phase Transformation -->
+                <div class="ai-tab-pane" id="pane-phases">
+                  <span class="badge bg-primary text-white fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                    🧭 The Transformation Framework
+                  </span>
+                  <h4 class="fw-bold text-white mb-3">How JobReady Works (3 Phases)</h4>
+
+                  <div class="ai-phase-item">
+                    <div class="ai-phase-num">01</div>
+                    <div class="ai-phase-details">
+                      <h6 class="fw-bold text-white mb-1">Phase 1: Career Clarity &amp; Mindset Reset (25 Days)</h6>
+                      <p class="small text-muted mb-2">1-on-1 psychometric audit, personal strengths discovery, and setting up your daily execution habit loop.</p>
+                      <div class="badge-pill badge-pill-navy" style="font-size: 0.70rem;">Outcome: Clear 90-Day Career Blueprint</div>
+                    </div>
+                  </div>
+
+                  <div class="ai-phase-item">
+                    <div class="ai-phase-num">02</div>
+                    <div class="ai-phase-details">
+                      <h6 class="fw-bold text-white mb-1">Phase 2: Practical &amp; AI-Powered Training (60 Days)</h6>
+                      <p class="small text-muted mb-2">Hands-on AI workflows, prompt architecture, automation tools, and building 3 verified portfolio projects.</p>
+                      <div class="badge-pill badge-pill-coral" style="font-size: 0.70rem;">Outcome: Production-Ready Tool Mastery</div>
+                    </div>
+                  </div>
+
+                  <div class="ai-phase-item">
+                    <div class="ai-phase-num">03</div>
+                    <div class="ai-phase-details">
+                      <h6 class="fw-bold text-white mb-1">Phase 3: Live Projects, Gigs &amp; Launch (Month 3–12)</h6>
+                      <p class="small text-muted mb-2">Execute real client briefs with corporate partners, earn paid stipends/freelance revenue, or launch your startup.</p>
+                      <div class="badge-pill badge-pill-accent" style="font-size: 0.70rem;">Outcome: Job Offer, Paid Revenue or MVP</div>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 text-end">
+                    <button class="btn btn-accent btn-sm px-3 py-2 fw-bold btn-open-booking" data-plan="3-Phase Roadmap Session">
+                      <span>Get Personalized Roadmap</span>
+                      <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
                   </div>
                 </div>
 
-                <hr class="my-3 border-secondary" style="opacity: 0.25;">
+                <!-- Tab 3: Live Projects & Gigs -->
+                <div class="ai-tab-pane" id="pane-gigs">
+                  <span class="badge bg-success text-white fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                    💼 Real Market Execution
+                  </span>
+                  <h4 class="fw-bold text-white mb-3">Live Projects, Freelance Gigs &amp; Incubation</h4>
 
-                <button class="btn btn-accent w-100 py-2.5 fw-bold btn-open-booking mb-2" data-plan="AI Knowledge Hub Booking">
-                  <span>Book Free Strategy Session</span>
-                  <i class="fas fa-arrow-right ms-1"></i>
-                </button>
-                <div class="text-center">
-                  <a href="https://wa.me/919112662357" target="_blank" rel="noopener noreferrer" class="small text-muted text-decoration-none" style="font-size: 0.75rem;">
-                    <i class="fab fa-whatsapp text-success me-1"></i> Direct WhatsApp Helpline: +91 91126 62357
-                  </a>
+                  <div class="ai-answer-card mb-3">
+                    <h6 class="fw-bold text-white mb-2"><i class="fas fa-building text-accent me-2"></i>Live Corporate Client Pods</h6>
+                    <p class="small text-muted mb-0" style="line-height: 1.6;">
+                      Instead of dummy mockups, you get assigned to verified company briefs under senior mentor supervision. You deliver real-world code, marketing pipelines, or operational decks.
+                    </p>
+                  </div>
+
+                  <div class="ai-answer-card mb-3">
+                    <h6 class="fw-bold text-white mb-2"><i class="fas fa-coins text-warning me-2"></i>Paid Freelance Pipeline</h6>
+                    <p class="small text-muted mb-0" style="line-height: 1.6;">
+                      Learn high-ticket client acquisition, proposal writing, contract negotiation, and international client invoicing. Average student earnings range from ₹15k–₹50k/month.
+                    </p>
+                  </div>
+
+                  <div class="ai-answer-card mb-4">
+                    <h6 class="fw-bold text-white mb-2"><i class="fas fa-certificate text-success me-2"></i>Verified Employer Recommendations</h6>
+                    <p class="small text-muted mb-0" style="line-height: 1.6;">
+                      Upon successful project delivery, partner founders and hiring managers provide verifiable proof-of-work certificates and direct referrals to hiring partners.
+                    </p>
+                  </div>
+
+                  <div class="text-end">
+                    <button class="btn btn-accent btn-sm px-3 py-2 fw-bold btn-open-booking" data-plan="Live Projects Track">
+                      <span>Apply for Project Pod</span>
+                      <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                  </div>
                 </div>
-              </div>
+
+                <!-- Tab 4: Eligibility & Pricing -->
+                <div class="ai-tab-pane" id="pane-eligibility">
+                  <span class="badge bg-info text-dark fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                    🎓 Open Enrollment
+                  </span>
+                  <h4 class="fw-bold text-white mb-3">Who is JobReady Built For?</h4>
+
+                  <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                      <div class="ai-mini-card">
+                        <h6 class="fw-bold text-white mb-1"><i class="fas fa-user-graduate text-accent me-1"></i> College Students</h6>
+                        <p class="small text-muted mb-0">10th, 12th, UG, PG, MBA students seeking career clarity before graduating.</p>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="ai-mini-card">
+                        <h6 class="fw-bold text-white mb-1"><i class="fas fa-briefcase text-primary me-1"></i> Jobseekers &amp; Switchers</h6>
+                        <p class="small text-muted mb-0">Early-career professionals looking to pivot from low-paying roles into AI and tech.</p>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="ai-mini-card">
+                        <h6 class="fw-bold text-white mb-1"><i class="fas fa-laptop-code text-success me-1"></i> Freelancers</h6>
+                        <p class="small text-muted mb-0">Independent creators wanting consistent high-ticket clients and monthly cash flow.</p>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="ai-mini-card">
+                        <h6 class="fw-bold text-white mb-1"><i class="fas fa-rocket text-warning me-1"></i> Aspiring Founders</h6>
+                        <p class="small text-muted mb-0">Early builders validating startup ideas, shipping AI MVPs, and pitching mentors.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-3 mb-3" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass);">
+                    <h6 class="fw-bold text-white mb-1" style="font-size: 0.85rem;">Do I need prior coding experience?</h6>
+                    <p class="small text-muted mb-0">No! Pathways are customized whether you come from Commerce, Arts, Engineering, or Management.</p>
+                  </div>
+
+                  <div class="text-end">
+                    <button class="btn btn-accent btn-sm px-3 py-2 fw-bold btn-open-booking" data-plan="Eligibility Check Booking">
+                      <span>Check My Eligibility</span>
+                      <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Tab 5: Top FAQs & Answers -->
+                <div class="ai-tab-pane" id="pane-faqs">
+                  <span class="badge bg-warning text-dark fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                    ❓ Frequently Asked Questions
+                  </span>
+                  <h4 class="fw-bold text-white mb-3">Top Questions &amp; Direct Answers</h4>
+
+                  <div class="ai-faq-clean-list">
+                    <div class="ai-faq-clean-card">
+                      <h6 class="fw-bold text-white mb-2">What happens during the Free Career Counseling call?</h6>
+                      <p class="small text-muted mb-0">A senior mentor evaluates your educational background, interests, and current blockers to map out a clear personalized 3-phase roadmap with zero sales pressure.</p>
+                    </div>
+
+                    <div class="ai-faq-clean-card">
+                      <h6 class="fw-bold text-white mb-2">Is JobReady available online for all locations?</h6>
+                      <p class="small text-muted mb-0">Yes! Cohorts run nationwide with live interactive sessions, daily Discord standups, and digital project reviews. You only need a laptop and internet.</p>
+                    </div>
+
+                    <div class="ai-faq-clean-card">
+                      <h6 class="fw-bold text-white mb-2">How do Phase 3 client stipends work?</h6>
+                      <p class="small text-muted mb-0">In Phase 3, you work on real corporate partner briefs and paid freelance gigs under mentor backing, earning real stipends and verified employer recommendations.</p>
+                    </div>
+                  </div>
+
+                  <div class="text-end mt-3">
+                    <button class="btn btn-accent btn-sm px-3 py-2 fw-bold btn-open-booking" data-plan="FAQ Inquiry Booking">
+                      <span>Schedule Free Call</span>
+                      <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Tab 6: Mentorship & Support -->
+                <div class="ai-tab-pane" id="pane-mentorship">
+                  <span class="badge bg-danger text-white fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                    🤝 Lifelong Community
+                  </span>
+                  <h4 class="fw-bold text-white mb-3">Mentorship &amp; Peer Accountability</h4>
+
+                  <div class="ai-answer-card mb-3">
+                    <h6 class="fw-bold text-white mb-1"><i class="fas fa-chalkboard-user text-accent me-2"></i>1-on-1 Mentor Office Hours</h6>
+                    <p class="small text-muted mb-0">Book direct private strategy slots with VPs, Product Leads, and Startup Founders for resume tear-downs and pitch reviews.</p>
+                  </div>
+
+                  <div class="ai-answer-card mb-3">
+                    <h6 class="fw-bold text-white mb-1"><i class="fas fa-users text-success me-2"></i>Daily Accountability Standups</h6>
+                    <p class="small text-muted mb-0">Never learn alone. Share weekly wins, solve blockers with peers, and stay committed to daily habit targets.</p>
+                  </div>
+
+                  <div class="ai-answer-card mb-4">
+                    <h6 class="fw-bold text-white mb-1"><i class="fab fa-discord text-primary me-2"></i>24/7 Discord &amp; WhatsApp Hub</h6>
+                    <p class="small text-muted mb-0">Connect with 500+ ambitious peers, hire co-founders, and attend weekend virtual hackathons.</p>
+                  </div>
+
+                  <div class="text-end">
+                    <button class="btn btn-accent btn-sm px-3 py-2 fw-bold btn-open-booking" data-plan="Community Mentorship Session">
+                      <span>Join the Movement</span>
+                      <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Tab 6.5: AI ATS Resume Scanner & Keyword Optimizer -->
+                <div class="ai-tab-pane" id="pane-ats">
+                  <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                      <span class="badge bg-warning text-dark fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                        🎯 Instant AI Diagnostic
+                      </span>
+                      <h4 class="fw-bold mb-1">ATS Resume Score &amp; Keyword Scanner</h4>
+                      <p class="text-muted small mb-0">Evaluate your resume against 2026 recruiter rubrics, uncover missing high-impact keywords, and get AI-rewritten impact bullets.</p>
+                    </div>
+                  </div>
+
+                  <!-- Input Card -->
+                  <div class="ats-card mb-4" id="atsInputCard">
+                    <!-- Target Role Selection & Custom Field -->
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold text-muted mb-1">Select Target Role / Career Domain</label>
+                      <select class="form-select ats-role-select" id="atsTargetRole">
+                        <option value="General Tech &amp; AI Roles" selected>✨ General / Universal Tech &amp; AI Roles (All Domains)</option>
+                        <option value="Software &amp; AI Developer">💻 Software &amp; AI Developer</option>
+                        <option value="Full Stack Web Engineer">🌐 Full Stack Web Engineer</option>
+                        <option value="AI Product &amp; Operations Manager">🚀 AI Product &amp; Operations Manager</option>
+                        <option value="Data Analyst &amp; BI Engineer">📊 Data Analyst &amp; BI Engineer</option>
+                        <option value="Digital Growth &amp; AI Marketer">📈 Digital Growth &amp; AI Marketer</option>
+                        <option value="No-Code &amp; AI Automation Specialist">⚡ No-Code &amp; AI Automation Specialist</option>
+                        <option value="custom">✍️ + Type Custom Role / Other Title...</option>
+                      </select>
+                      
+                      <!-- Custom Role Text Input (Reveals when "custom" is selected) -->
+                      <div class="mt-2 d-none" id="atsCustomRoleWrap">
+                        <div class="input-group">
+                          <span class="input-group-text bg-transparent border-end-0 text-accent"><i class="fas fa-briefcase"></i></span>
+                          <input type="text" class="form-control ats-role-input border-start-0" id="atsCustomRoleInput" placeholder="Type your custom target role (e.g. 'Cloud Security Engineer', 'UI/UX Designer', 'Growth Lead')...">
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- PDF & Document Upload Dropzone -->
+                    <div class="mb-3">
+                      <label class="form-label small fw-bold text-muted mb-1">Option 1: Upload Resume File (PDF / DOCX / TXT)</label>
+                      <div class="ats-upload-zone" id="atsUploadZone">
+                        <input type="file" id="atsFileInput" accept=".pdf,.docx,.doc,.txt,.rtf" class="d-none">
+                        <div class="d-flex flex-column align-items-center text-center p-3">
+                          <div class="ats-upload-icon-wrap mb-2">
+                            <i class="fas fa-file-pdf text-danger fa-2x"></i>
+                            <i class="fas fa-cloud-arrow-up text-accent ms-1 fa-lg"></i>
+                          </div>
+                          <div class="fw-bold text-dark-emphasis mb-1" style="font-size: 0.88rem;">
+                            Click to Upload or Drag &amp; Drop Resume File
+                          </div>
+                          <p class="small text-muted mb-0" style="font-size: 0.76rem;">
+                            Supports PDF, DOCX, TXT. Fast, 100% private text extraction.
+                          </p>
+                          <div class="ats-file-badge d-none mt-2" id="atsFileBadge">
+                            <i class="fas fa-file-lines text-accent me-1"></i>
+                            <span id="atsFileName" class="fw-bold">resume.pdf</span>
+                            <span id="atsFileSize" class="text-muted ms-1">(120 KB)</span>
+                            <button type="button" class="btn btn-sm text-danger p-0 ms-2" id="btnRemoveFile" title="Remove file"><i class="fas fa-times"></i></button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                      <hr class="flex-grow-1 my-0 opacity-25">
+                      <span class="small text-muted text-uppercase fw-bold" style="font-size: 0.68rem; letter-spacing: 0.06em;">OR PASTE TEXT DIRECTLY</span>
+                      <hr class="flex-grow-1 my-0 opacity-25">
+                    </div>
+
+                    <!-- Resume Textarea -->
+                    <div class="mb-3">
+                      <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label class="form-label small fw-bold text-muted mb-0">Option 2: Resume Content / Bullet Points</label>
+                        <button type="button" class="btn btn-link p-0 text-accent small fw-bold text-decoration-none" id="btnFillSampleResume">
+                          <i class="fas fa-magic me-1"></i> Try Sample Resume
+                        </button>
+                      </div>
+                      <textarea class="form-control ats-textarea" id="atsResumeInput" rows="5" placeholder="Paste your resume summary, project descriptions, or bullet points here..."></textarea>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                      <span class="small text-muted" style="font-size: 0.75rem;"><i class="fas fa-shield-halved text-success me-1"></i> 100% Private &amp; Instant AI Analysis</span>
+                      <button type="button" class="btn btn-accent px-4 py-2 fw-bold" id="btnRunAtsScan">
+                        <i class="fas fa-wand-magic-sparkles me-2"></i>
+                        <span>Calculate ATS Score</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Loading State -->
+                  <div class="ats-loading-state text-center py-5 d-none" id="atsLoadingState">
+                    <div class="spinner-border text-accent mb-3" style="width: 2.5rem; height: 2.5rem;" role="status"></div>
+                    <h6 class="fw-bold mb-1">Evaluating Resume Against 2026 Recruiter Rubrics...</h6>
+                    <p class="small text-muted mb-0">Analyzing keyword density, quantified metrics, and ATS compatibility.</p>
+                  </div>
+
+                  <!-- Results Dashboard (Hidden until calculated) -->
+                  <div class="ats-result-dashboard d-none" id="atsResultDashboard">
+                    <!-- Score Banner -->
+                    <div class="ats-score-banner mb-3">
+                      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                          <div class="ats-score-circle" id="atsScoreCircle">
+                            <span class="ats-score-num" id="atsScoreNum">74</span>
+                            <span class="ats-score-label">/100</span>
+                          </div>
+                          <div>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                              <h5 class="fw-bold mb-0">ATS Match Rating:</h5>
+                              <span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded-pill" id="atsGradeBadge">Grade: B</span>
+                            </div>
+                            <p class="small text-muted mb-0" id="atsSummaryText">Solid technical foundation, but lacks quantifiable business impact metrics.</p>
+                          </div>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-sm px-3" id="btnAtsRescan">
+                          <i class="fas fa-rotate-left me-1"></i> Scan Another
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Keywords & Improvements Grid -->
+                    <div class="row g-3 mb-3">
+                      <!-- Matched vs Missing Keywords -->
+                      <div class="col-md-6">
+                        <div class="ats-subcard h-100">
+                          <h6 class="fw-bold mb-2"><i class="fas fa-tags text-accent me-1"></i> ATS Keyword Audit</h6>
+                          
+                          <div class="mb-3">
+                            <div class="small fw-bold text-success mb-1"><i class="fas fa-check-circle me-1"></i> Matched Keywords:</div>
+                            <div class="d-flex flex-wrap gap-1" id="atsMatchedKeywords">
+                              <!-- Badges injected dynamically -->
+                            </div>
+                          </div>
+
+                          <div>
+                            <div class="small fw-bold text-danger mb-1"><i class="fas fa-triangle-exclamation me-1"></i> Missing High-Impact Keywords:</div>
+                            <div class="d-flex flex-wrap gap-1" id="atsMissingKeywords">
+                              <!-- Badges injected dynamically -->
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Critical Fixes -->
+                      <div class="col-md-6">
+                        <div class="ats-subcard h-100">
+                          <h6 class="fw-bold mb-2"><i class="fas fa-list-check text-primary me-1"></i> Top Recruiter Recommendations</h6>
+                          <ul class="small text-muted ps-3 mb-0" id="atsImprovementsList" style="line-height: 1.55;">
+                            <!-- Improvements injected dynamically -->
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Before & After Rewritten Bullets -->
+                    <div class="ats-subcard mb-3" id="atsEnhancedBulletsCard">
+                      <h6 class="fw-bold mb-2"><i class="fas fa-wand-magic-sparkles text-success me-1"></i> AI-Rewritten High-Impact Bullets (Google XYZ Formula)</h6>
+                      <div class="d-flex flex-column gap-2" id="atsEnhancedBulletsList">
+                        <!-- Rewritten bullets injected dynamically -->
+                      </div>
+                    </div>
+
+                    <!-- Conversion Bridge Box -->
+                    <div class="ats-cta-box d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 rounded-3">
+                      <div>
+                        <div class="fw-bold text-accent small"><i class="fas fa-rocket me-1"></i> Want a guaranteed 95%+ ATS Score with Live Client Proof-of-Work?</div>
+                        <p class="small text-muted mb-0">In JobReady Phase 2 &amp; 3, mentors guide you to build 3 verified client deliverables that recruiters fight over.</p>
+                      </div>
+                      <button class="btn btn-accent btn-sm px-3 py-2 fw-bold btn-open-booking" data-plan="ATS Resume Strategy Session">
+                        <span>Book Free Resume Strategy</span>
+                        <i class="fas fa-arrow-right ms-1"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tab 7: Interactive Dynamic ChatGPT Conversation Thread (Right: User Question, Left: AI Answer) -->
+                <div class="ai-tab-pane" id="pane-chat-response">
+                  <div class="chatgpt-thread-container" id="aiChatThread">
+                    <!-- Dynamic Messages will be appended here -->
+                  </div>
+
+                  <!-- Thread Sticky Bottom Follow-up Input -->
+                  <div class="chatgpt-thread-input-wrap">
+                    <div class="chatgpt-input-container">
+                      <i class="fas fa-wand-magic-sparkles text-accent"></i>
+                      <input type="text" class="chatGptSearchInput" placeholder="Ask a follow-up question..." autocomplete="off">
+                      <button type="button" class="chatGptSendBtn chatgpt-send-circle" title="Send message">
+                        <i class="fas fa-arrow-up"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </main>
             </div>
           </div>
         </div>
@@ -2057,9 +2408,10 @@
   <!-- Core Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <!-- Application Controller -->
-  <script src="assets/js/app.js?v=5.4"></script>
+  <script src="assets/js/app.js?v=6.3"></script>
 
   <!-- AI Chatbot Embed -->
   <script src="https://dxrad.in:3006/chatbot/embed.js" data-client-id="11" defer></script>

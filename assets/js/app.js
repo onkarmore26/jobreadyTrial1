@@ -787,88 +787,640 @@ function initThemeToggle() {
 }
 
 /* ==========================================================================
-   10. Robotic AI Knowledge Hub & Search Engine
+   10. Robotic AI Knowledge Hub (Sidebar + ChatGPT Right Canvas)
    ========================================================================== */
 function initAiKnowledgeHub() {
   const modalEl = document.getElementById('aiKnowledgeModal');
-  const searchInput = document.getElementById('aiKnowledgeSearchInput');
-  const clearBtn = document.getElementById('aiSearchClearBtn');
-  const catPills = document.querySelectorAll('.ai-cat-pill');
-  const faqItems = document.querySelectorAll('.ai-faq-item');
-  const emptyState = document.getElementById('aiFaqEmptyState');
+  const navItems = document.querySelectorAll('.ai-nav-item');
+  const tabPanes = document.querySelectorAll('.ai-tab-pane');
+  const canvasEl = document.getElementById('aiHubCanvas');
+
+  const queryTitleEl = document.getElementById('aiResponseQueryTitle');
+  const queryTextEl = document.getElementById('aiResponseText');
+  const timeEl = document.getElementById('aiResponseTime');
 
   if (!modalEl) return;
 
-  // Auto focus search input on modal show
-  modalEl.addEventListener('shown.bs.modal', () => {
-    searchInput?.focus();
-  });
-
-  let currentCategory = 'all';
-
-  function filterFaqs() {
-    const query = (searchInput?.value || '').trim().toLowerCase();
-    let visibleCount = 0;
-
-    if (query.length > 0) {
-      clearBtn?.classList.remove('d-none');
-    } else {
-      clearBtn?.classList.add('d-none');
-    }
-
-    faqItems.forEach((item) => {
-      const category = item.getAttribute('data-category') || 'all';
-      const text = item.textContent.toLowerCase();
-
-      const matchesCat = currentCategory === 'all' || category === currentCategory;
-      const matchesQuery = query === '' || text.includes(query);
-
-      if (matchesCat && matchesQuery) {
-        item.classList.remove('d-none');
-        visibleCount++;
-        // If user searched a query, automatically expand matching items for immediate answer
-        if (query.length >= 2) {
-          const collapse = item.querySelector('.accordion-collapse');
-          const btn = item.querySelector('.accordion-button');
-          collapse?.classList.add('show');
-          btn?.classList.remove('collapsed');
-        }
+  function switchTab(targetId) {
+    navItems.forEach((btn) => {
+      if (btn.getAttribute('data-target') === targetId) {
+        btn.classList.add('active');
       } else {
-        item.classList.add('d-none');
+        btn.classList.remove('active');
       }
     });
 
-    if (emptyState) {
-      if (visibleCount === 0) {
-        emptyState.classList.remove('d-none');
+    tabPanes.forEach((pane) => {
+      if (pane.id === `pane-${targetId}`) {
+        pane.classList.add('active');
       } else {
-        emptyState.classList.add('d-none');
+        pane.classList.remove('active');
+      }
+    });
+
+    if (canvasEl) canvasEl.scrollTop = 0;
+  }
+
+  // Auto focus ChatGPT prompt box on modal show & reset to welcome tab if desired
+  modalEl.addEventListener('shown.bs.modal', () => {
+    const welcomeInput = document.querySelector('#pane-welcome .chatGptSearchInput') || document.querySelector('.chatGptSearchInput');
+    welcomeInput?.focus();
+  });
+
+  navItems.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-target');
+      if (target) switchTab(target);
+    });
+  });
+
+  // Knowledge base for instant generative AI answers
+  const knowledgeBase = [
+    {
+      keywords: ['phase 1', 'clarity', 'mindset', 'psychometric', '25 days', 'habits', 'habit'],
+      title: 'Phase 1: Career Clarity & Mindset Reset (25 Days)',
+      answer: `
+        <p><strong>Phase 1</strong> is a foundational 25-day sprint engineered to give you 100% clarity on your market strengths and execution habits:</p>
+        <ul>
+          <li><strong>1-on-1 Psychometric Audit:</strong> Unpack your innate strengths, communication style, and ideal career domain.</li>
+          <li><strong>Habit Loop Architecture:</strong> Build unshakeable daily execution routines (deep work blocks, progress logging).</li>
+          <li><strong>90-Day Personalized Blueprint:</strong> Step-by-step roadmap before writing a single line of code or taking generic tutorials.</li>
+        </ul>
+        <p class="mb-0 text-dark-50" style="color: #475569;"><i class="fas fa-check-circle text-accent me-1"></i> Outcome: Zero self-doubt, total direction, and high-energy accountability.</p>
+      `
+    },
+    {
+      keywords: ['phase 2', 'training', 'ai tools', 'prompt', 'tools', 'no code', '60 days'],
+      title: 'Phase 2: Practical & AI-Powered Training (60 Days)',
+      answer: `
+        <p><strong>Phase 2</strong> is a 60-day intensive hands-on mastery sprint utilizing modern AI toolchains:</p>
+        <ul>
+          <li><strong>Modern AI Workflows:</strong> Practical prompt architecture, Cursor, GitHub Copilot, v0, and automation agents.</li>
+          <li><strong>Full-Stack & Product Architecture:</strong> Building scalable client-ready applications, marketing automation pipelines, and ops infrastructure.</li>
+          <li><strong>3 Verified Portfolio Deliverables:</strong> Production-grade proof-of-work rather than outdated academic toys.</li>
+        </ul>
+        <p class="mb-0 text-dark-50" style="color: #475569;"><i class="fas fa-check-circle text-accent me-1"></i> Outcome: Industry-level execution speed with AI multiplication.</p>
+      `
+    },
+    {
+      keywords: ['phase 3', 'gig', 'gigs', 'paid', 'stipend', 'money', 'client', 'freelance', 'placement'],
+      title: 'Phase 3: Live Projects, Paid Gigs & Incubation (Months 3–12)',
+      answer: `
+        <p><strong>Phase 3</strong> is where training turns into real revenue and market validation:</p>
+        <ul>
+          <li><strong>Live Corporate Pods:</strong> Assigned to verified company briefs with partner startups and enterprises.</li>
+          <li><strong>Paid Freelance Pipeline:</strong> High-ticket outreach, contract closing, and global client invoicing (₹15k–₹50k/mo avg).</li>
+          <li><strong>Verified Recommendations & Placement:</strong> Direct introductions to founders and hiring managers with verifiable credentials.</li>
+        </ul>
+        <p class="mb-0 text-dark-50" style="color: #475569;"><i class="fas fa-check-circle text-accent me-1"></i> Outcome: Paid client deliverables, verifiable experience, and direct hiring access.</p>
+      `
+    },
+    {
+      keywords: ['code', 'coding', 'experience', 'background', 'eligible', 'who can join', 'degree', 'non-tech', 'commerce', 'arts'],
+      title: 'Eligibility & Coding Experience Needed',
+      answer: `
+        <p><strong>No prior coding or technical degree is required to join JobReady!</strong></p>
+        <ul>
+          <li><strong>College Students (UG/PG/MBA):</strong> Build industry readiness before graduating.</li>
+          <li><strong>Early-Career Job Switchers:</strong> Transition from low-growth jobs to modern tech/AI roles.</li>
+          <li><strong>Freelancers & Creators:</strong> Scale client acquisition and charge premium retainers.</li>
+          <li><strong>Aspiring Founders:</strong> Build and validate AI MVPs with mentorship.</li>
+        </ul>
+        <p class="mb-0 text-dark-50" style="color: #475569;"><i class="fas fa-check-circle text-accent me-1"></i> Specialized tracks exist for both Technical and Non-Technical (Operations, Marketing, No-Code AI) paths.</p>
+      `
+    },
+    {
+      keywords: ['mentor', 'mentorship', 'office hours', 'support', 'help', 'reviews', 'discord', 'community'],
+      title: '1-on-1 Mentorship & Community Support',
+      answer: `
+        <p>You get continuous 1-on-1 guidance from active industry leaders throughout your journey:</p>
+        <ul>
+          <li><strong>Private 1-on-1 Office Hours:</strong> Weekly strategic 1-on-1 reviews, resume teardowns, and project feedback.</li>
+          <li><strong>Daily Standup Loops:</strong> Peer accountability standups to keep you consistent every day.</li>
+          <li><strong>24/7 Tribe Network:</strong> Private Discord and WhatsApp community with 500+ builders, hackathons, and guest masterclasses.</li>
+        </ul>
+        <p class="mb-0 text-dark-50" style="color: #475569;"><i class="fas fa-check-circle text-accent me-1"></i> You will never build or job-hunt alone again.</p>
+      `
+    },
+    {
+      keywords: ['fee', 'fees', 'cost', 'pricing', 'counseling', 'free call', 'book', 'price', 'stipend', 'transformation'],
+      title: 'Pricing & 100% Free Strategy Session',
+      answer: `
+        <p>We believe in full transparency:</p>
+        <ul>
+          <li><strong>Free Career Diagnostic Call:</strong> A 30-minute private 1-on-1 evaluation with a senior mentor to assess your background and map your personalized 3-phase path. 100% Free with zero sales pressure.</li>
+          <li><strong>Cohort Investment:</strong> Transparent cohort options with EMI and stipend-earning opportunities during Phase 3 to offset learning costs.</li>
+        </ul>
+        <p class="mb-0 text-dark-50" style="color: #475569;"><i class="fas fa-check-circle text-accent me-1"></i> Click the button below to reserve your free diagnostic slot.</p>
+      `
+    }
+  ];
+
+  const chatThreadEl = document.getElementById('aiChatThread');
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function scrollToBottom() {
+    if (canvasEl) {
+      setTimeout(() => {
+        canvasEl.scrollTo({ top: canvasEl.scrollHeight, behavior: 'smooth' });
+      }, 50);
+    }
+  }
+
+  async function handleAiQuery(query) {
+    const cleanQuery = query.trim();
+    if (!cleanQuery || !chatThreadEl) return;
+
+    // Switch to ChatGPT Response Pane immediately
+    navItems.forEach((btn) => btn.classList.remove('active'));
+    tabPanes.forEach((pane) => pane.classList.remove('active'));
+
+    const responsePane = document.getElementById('pane-chat-response');
+    if (responsePane) {
+      responsePane.classList.add('active');
+    }
+
+    const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    // 1. Append User Question (Right Side)
+    const userMsgHtml = `
+      <div class="chatgpt-msg-user">
+        <div class="chatgpt-user-bubble">
+          <div class="chatgpt-user-text">${escapeHtml(cleanQuery)}</div>
+          <div class="chatgpt-user-meta"><i class="fas fa-check-double text-accent fa-xs me-1"></i> ${timeStr}</div>
+        </div>
+      </div>
+    `;
+    chatThreadEl.insertAdjacentHTML('beforeend', userMsgHtml);
+
+    // 2. Append AI Loading Placeholder (Left Side)
+    const aiMsgId = 'ai-msg-' + Date.now();
+    const aiMsgHtml = `
+      <div class="chatgpt-msg-ai" id="${aiMsgId}">
+        <div class="chatgpt-avatar-ai">
+          <i class="fas fa-robot"></i>
+        </div>
+        <div class="chatgpt-ai-bubble">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded-pill" style="font-size: 0.70rem;">
+              ⚡ JobReady AI
+            </span>
+            <span class="small text-muted">${timeStr}</span>
+          </div>
+          <div class="chatgpt-ai-body">
+            <div class="d-flex align-items-center gap-2 py-2 text-muted">
+              <div class="spinner-border spinner-border-sm text-accent" role="status"></div>
+              <span style="font-size: 0.88rem;">Thinking &amp; analyzing JobReady curriculum...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    chatThreadEl.insertAdjacentHTML('beforeend', aiMsgHtml);
+    scrollToBottom();
+
+    let finalAnswerHtml = '';
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: cleanQuery })
+      });
+
+      const data = await res.json();
+      if (data && data.success && data.answer) {
+        finalAnswerHtml = data.answer;
+      }
+    } catch (err) {
+      console.warn('[AI Chat Live API Error, using local fallback]:', err);
+    }
+
+    // Local Fallback if offline / server disconnected
+    if (!finalAnswerHtml) {
+      let matchedItem = null;
+      let maxMatches = 0;
+      const lowerQ = cleanQuery.toLowerCase();
+
+      for (let item of knowledgeBase) {
+        let matches = 0;
+        for (let kw of item.keywords) {
+          if (lowerQ.includes(kw)) matches += kw.length;
+        }
+        if (matches > maxMatches) {
+          maxMatches = matches;
+          matchedItem = item;
+        }
+      }
+
+      if (!matchedItem) {
+        matchedItem = {
+          title: `AI Overview for: "${cleanQuery}"`,
+          answer: `
+            <p><strong>JobReady</strong> transforms ambitious students and professionals into high-earning, AI-fluent leaders through our proven 3-phase framework:</p>
+            <ul>
+              <li><strong>Phase 1 (25 Days):</strong> Psychometric career clarity &amp; daily habit loops.</li>
+              <li><strong>Phase 2 (60 Days):</strong> Hands-on AI tool workflows &amp; 3 portfolio deliverables.</li>
+              <li><strong>Phase 3 (Months 3–12):</strong> Live corporate pods, paid freelance gigs, and direct founder introductions.</li>
+            </ul>
+            <p class="mb-0 text-muted">Want a personalized roadmap for your exact goals? Book a 100% Free 30-Min Diagnostic session with our mentors.</p>
+          `
+        };
+      }
+      finalAnswerHtml = matchedItem.answer;
+    }
+
+    // Update AI Bubble with the rendered answer and action CTA
+    const targetAiMsg = document.getElementById(aiMsgId);
+    if (targetAiMsg) {
+      const bodyEl = targetAiMsg.querySelector('.chatgpt-ai-body');
+      if (bodyEl) {
+        bodyEl.innerHTML = `
+          ${finalAnswerHtml}
+          <div class="d-flex gap-2 mt-3 pt-2" style="border-top: 1px dashed rgba(120, 120, 120, 0.2);">
+            <button class="btn btn-accent btn-sm px-3 py-1 fw-bold btn-open-booking" data-plan="AI Search Strategy Session">
+              <span>Book Free Strategy Session</span>
+              <i class="fas fa-arrow-right ms-1"></i>
+            </button>
+          </div>
+        `;
+      }
+    }
+    scrollToBottom();
+  }
+
+  // Handle all prompt inputs and send buttons across panes
+  document.querySelectorAll('.chatGptSendBtn, #chatGptSendBtn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const container = e.target.closest('.chatgpt-input-container');
+      const input = container?.querySelector('input');
+      const q = input?.value || '';
+      if (q.trim()) {
+        handleAiQuery(q);
+        if (input) input.value = '';
+      }
+    });
+  });
+
+  document.querySelectorAll('.chatGptSearchInput, #chatGptSearchInput').forEach((input) => {
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = input.value || '';
+        if (q.trim()) {
+          handleAiQuery(q);
+          input.value = '';
+        }
+      }
+    });
+  });
+
+  // Handle all starter prompt chips and tags
+  document.querySelectorAll('.chatgpt-welcome-chip, .chatgpt-prompt-chip, .chatgpt-tag-btn').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const prompt = chip.getAttribute('data-prompt') || chip.textContent;
+      handleAiQuery(prompt);
+    });
+  });
+
+  // =========================================================================
+  // 11. ATS Resume Scanner & Keyword Optimizer Controller
+  // =========================================================================
+  const atsInputCard = document.getElementById('atsInputCard');
+  const atsLoadingState = document.getElementById('atsLoadingState');
+  const atsResultDashboard = document.getElementById('atsResultDashboard');
+  const atsResumeInput = document.getElementById('atsResumeInput');
+  const atsTargetRole = document.getElementById('atsTargetRole');
+  const atsCustomRoleWrap = document.getElementById('atsCustomRoleWrap');
+  const atsCustomRoleInput = document.getElementById('atsCustomRoleInput');
+  const btnRunAtsScan = document.getElementById('btnRunAtsScan');
+  const btnFillSampleResume = document.getElementById('btnFillSampleResume');
+  const btnAtsRescan = document.getElementById('btnAtsRescan');
+
+  const atsUploadZone = document.getElementById('atsUploadZone');
+  const atsFileInput = document.getElementById('atsFileInput');
+  const atsFileBadge = document.getElementById('atsFileBadge');
+  const atsFileName = document.getElementById('atsFileName');
+  const atsFileSize = document.getElementById('atsFileSize');
+  const btnRemoveFile = document.getElementById('btnRemoveFile');
+
+  const atsScoreNum = document.getElementById('atsScoreNum');
+  const atsGradeBadge = document.getElementById('atsGradeBadge');
+  const atsSummaryText = document.getElementById('atsSummaryText');
+  const atsMatchedKeywords = document.getElementById('atsMatchedKeywords');
+  const atsMissingKeywords = document.getElementById('atsMissingKeywords');
+  const atsImprovementsList = document.getElementById('atsImprovementsList');
+  const atsEnhancedBulletsList = document.getElementById('atsEnhancedBulletsList');
+
+  // Handle Custom Role toggle
+  atsTargetRole?.addEventListener('change', () => {
+    if (atsTargetRole.value === 'custom') {
+      atsCustomRoleWrap?.classList.remove('d-none');
+      atsCustomRoleInput?.focus();
+    } else {
+      atsCustomRoleWrap?.classList.add('d-none');
+    }
+  });
+
+  // Handle PDF & Document File Upload
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
+  atsUploadZone?.addEventListener('click', (e) => {
+    if (e.target.closest('#btnRemoveFile')) return;
+    atsFileInput?.click();
+  });
+
+  atsUploadZone?.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    atsUploadZone.classList.add('dragover');
+  });
+
+  atsUploadZone?.addEventListener('dragleave', () => {
+    atsUploadZone.classList.remove('dragover');
+  });
+
+  atsUploadZone?.addEventListener('drop', (e) => {
+    e.preventDefault();
+    atsUploadZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleUploadedFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  atsFileInput?.addEventListener('change', (e) => {
+    if (e.target.files && e.target.files[0]) {
+      handleUploadedFile(e.target.files[0]);
+    }
+  });
+
+  btnRemoveFile?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (atsFileInput) atsFileInput.value = '';
+    atsFileBadge?.classList.add('d-none');
+    if (atsResumeInput) atsResumeInput.value = '';
+  });
+
+  async function handleUploadedFile(file) {
+    if (!file) return;
+
+    // Show badge
+    if (atsFileName) atsFileName.textContent = file.name;
+    if (atsFileSize) atsFileSize.textContent = `(${(file.size / 1024).toFixed(1)} KB)`;
+    atsFileBadge?.classList.remove('d-none');
+
+    const ext = file.name.split('.').pop().toLowerCase();
+
+    try {
+      if (ext === 'pdf' && window.pdfjsLib) {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        let extractedText = '';
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const textContent = await page.getTextContent();
+          const pageText = textContent.items.map(item => item.str).join(' ');
+          extractedText += pageText + '\n\n';
+        }
+
+        if (extractedText.trim().length > 10) {
+          if (atsResumeInput) atsResumeInput.value = extractedText.trim();
+          if (window.Swal) {
+            Swal.fire({
+              toast: true,
+              position: 'top-end',
+              icon: 'success',
+              title: `Extracted ${extractedText.trim().split(/\s+/).length} words from PDF!`,
+              showConfirmButton: false,
+              timer: 2500
+            });
+          }
+          return;
+        }
+      }
+
+      // Fallback for TXT, MD or text files
+      const text = await file.text();
+      if (text && text.trim().length > 10) {
+        if (atsResumeInput) atsResumeInput.value = text.trim();
+        if (window.Swal) {
+          Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            title: `Loaded ${file.name} successfully!`,
+            showConfirmButton: false,
+            timer: 2500
+          });
+        }
+      }
+    } catch (err) {
+      console.warn('[PDF Text Extraction Error]:', err);
+      if (window.Swal) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Document Parsing',
+          text: 'We loaded your file name. If text did not auto-fill, you can also paste your resume text directly below.',
+          confirmButtonColor: '#f05736'
+        });
       }
     }
   }
 
-  searchInput?.addEventListener('input', filterFaqs);
+  const sampleResumes = {
+    'General Tech & AI Roles': `Ambitious Technology & AI Professional with 1+ year practical execution experience.
+Skills: Web Development, Python, JavaScript, AI Toolchains (Cursor, Copilot), Prompt Architecture, Git, SQL, Problem Solving.
+Experience & Projects:
+- Architected and shipped 2 responsive full-stack applications with integrated backend REST APIs.
+- Automated client onboarding workflows using prompt engineering and no-code tools, saving 6 hours per week.
+- Built interactive analytics dashboard extracting user retention metrics across 5,000+ data points.
+- Collaborated in an agile sprint pod of 4 builders delivering production features under mentor supervision.`,
+    'Software & AI Developer': `Full Stack Developer with 1.5 years experience.
+Skills: React, JavaScript, Node.js, Express, MongoDB, Git.
+Experience:
+- Developed responsive web application components using React.js.
+- Built REST API endpoints and connected MongoDB database.
+- Fixed bugs and collaborated with frontend team members.
+- Created final year project on e-commerce portal with user authentication.`,
+    'Full Stack Web Engineer': `Junior Web Developer
+Skills: HTML5, CSS3, JavaScript, React.js, Python, PostgreSQL.
+Projects:
+- Portfolio website and blog engine with user login.
+- Task management tool with CRUD operations and REST APIs.
+- Integrated payment gateway for checkout test environment.`,
+    'AI Product & Operations Manager': `Associate Operations Specialist
+Experience:
+- Coordinated sprint meetings and tracked tasks on Jira.
+- Managed user feedback spreadsheets and created weekly report decks.
+- Automated daily email updates using basic Zapier triggers.
+- Communicated with clients regarding project deliverables.`
+  };
 
-  clearBtn?.addEventListener('click', () => {
-    if (searchInput) searchInput.value = '';
-    filterFaqs();
-    searchInput?.focus();
+  btnFillSampleResume?.addEventListener('click', () => {
+    let role = atsTargetRole?.value || 'General Tech & AI Roles';
+    if (role === 'custom') {
+      role = atsCustomRoleInput?.value?.trim() || 'General Tech & AI Roles';
+    }
+    if (atsResumeInput) {
+      atsResumeInput.value = sampleResumes[role] || sampleResumes['General Tech & AI Roles'];
+      atsResumeInput.focus();
+    }
   });
 
-  catPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      catPills.forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      currentCategory = pill.getAttribute('data-category') || 'all';
-      filterFaqs();
-    });
+  btnAtsRescan?.addEventListener('click', () => {
+    atsResultDashboard?.classList.add('d-none');
+    atsInputCard?.classList.remove('d-none');
+    if (atsResumeInput) atsResumeInput.focus();
   });
+
+  btnRunAtsScan?.addEventListener('click', async () => {
+    const text = (atsResumeInput?.value || '').trim();
+    let role = atsTargetRole?.value || 'General Tech & AI Roles';
+    if (role === 'custom') {
+      role = atsCustomRoleInput?.value?.trim() || 'General Tech & AI Roles';
+    }
+
+    if (!text || text.length < 15) {
+      if (window.Swal) {
+        Swal.fire({
+          icon: 'info',
+          title: 'Upload or Paste Resume',
+          text: 'Please upload your resume PDF or paste your resume text/bullet points to calculate your ATS score.',
+          confirmButtonColor: '#f05736'
+        });
+      } else {
+        alert('Please upload or paste your resume text to scan.');
+      }
+      return;
+    }
+
+    // Show loading
+    atsInputCard?.classList.add('d-none');
+    atsResultDashboard?.classList.add('d-none');
+    atsLoadingState?.classList.remove('d-none');
+    if (canvasEl) canvasEl.scrollTop = 0;
+
+    try {
+      const res = await fetch('/api/ats-check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ resumeText: text, targetRole: role })
+      });
+
+      const data = await res.json();
+      atsLoadingState?.classList.add('d-none');
+
+      if (data && data.success && data.report) {
+        renderAtsReport(data.report);
+      } else {
+        throw new Error(data.error || 'Failed to scan');
+      }
+    } catch (err) {
+      console.warn('[ATS Scanner API Error]:', err);
+      atsLoadingState?.classList.add('d-none');
+      atsInputCard?.classList.remove('d-none');
+      if (window.Swal) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Scan Error',
+          text: 'Unable to analyze resume. Please try again.',
+          confirmButtonColor: '#f05736'
+        });
+      }
+    }
+  });
+
+  function renderAtsReport(report) {
+    if (!atsResultDashboard) return;
+
+    atsResultDashboard.classList.remove('d-none');
+
+    // Animate score counter
+    const targetScore = report.score || 65;
+    let currentScore = 0;
+    if (atsScoreNum) {
+      atsScoreNum.textContent = '0';
+      const timer = setInterval(() => {
+        currentScore += 2;
+        if (currentScore >= targetScore) {
+          currentScore = targetScore;
+          clearInterval(timer);
+        }
+        atsScoreNum.textContent = currentScore;
+      }, 20);
+    }
+
+    // Grade & Summary
+    if (atsGradeBadge) {
+      atsGradeBadge.textContent = `Grade: ${report.grade || 'B'}`;
+      if (targetScore >= 75) {
+        atsGradeBadge.className = 'badge bg-success text-white fw-bold px-2 py-1 rounded-pill';
+      } else if (targetScore >= 55) {
+        atsGradeBadge.className = 'badge bg-warning text-dark fw-bold px-2 py-1 rounded-pill';
+      } else {
+        atsGradeBadge.className = 'badge bg-danger text-white fw-bold px-2 py-1 rounded-pill';
+      }
+    }
+
+    if (atsSummaryText) {
+      atsSummaryText.textContent = report.summary || 'Solid foundation with key growth opportunities.';
+    }
+
+    // Matched Keywords
+    if (atsMatchedKeywords) {
+      const matched = Array.isArray(report.matchedKeywords) ? report.matchedKeywords : ['Git', 'React', 'Teamwork'];
+      atsMatchedKeywords.innerHTML = matched.map(k => `<span class="ats-badge-pill ats-badge-matched"><i class="fas fa-check fa-xs me-1"></i>${escapeHtml(k)}</span>`).join('');
+    }
+
+    // Missing Keywords
+    if (atsMissingKeywords) {
+      const missing = Array.isArray(report.missingKeywords) ? report.missingKeywords : ['AI Toolchains', 'Cloud CI/CD', 'Metrics'];
+      atsMissingKeywords.innerHTML = missing.map(k => `<span class="ats-badge-pill ats-badge-missing"><i class="fas fa-plus fa-xs me-1"></i>${escapeHtml(k)}</span>`).join('');
+    }
+
+    // Improvements
+    if (atsImprovementsList) {
+      const imps = Array.isArray(report.improvements) ? report.improvements : ['Quantify outcomes using metrics.', 'Add AI tools.'];
+      atsImprovementsList.innerHTML = imps.map(i => `<li class="mb-2">${escapeHtml(i)}</li>`).join('');
+    }
+
+    // Enhanced Bullets
+    if (atsEnhancedBulletsList) {
+      const bullets = Array.isArray(report.enhancedBullets) ? report.enhancedBullets : [];
+      if (bullets.length === 0) {
+        document.getElementById('atsEnhancedBulletsCard')?.classList.add('d-none');
+      } else {
+        document.getElementById('atsEnhancedBulletsCard')?.classList.remove('d-none');
+        atsEnhancedBulletsList.innerHTML = bullets.map(b => {
+          const beforeText = typeof b === 'string' ? b : b.before || 'Original sentence';
+          const afterText = typeof b === 'string' ? b : b.after || 'Rewritten high impact bullet';
+          return `
+            <div class="ats-bullet-item">
+              <div class="ats-bullet-before"><i class="fas fa-xmark text-danger me-1"></i> ${escapeHtml(beforeText)}</div>
+              <div class="ats-bullet-after"><i class="fas fa-check text-success me-1"></i> ${escapeHtml(afterText)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    if (canvasEl) canvasEl.scrollTop = 0;
+  }
 
   // Open Chatbot trigger inside AI modal
   const triggerChatbotBtn = document.getElementById('btnOpenAiChatFromModal');
   triggerChatbotBtn?.addEventListener('click', () => {
-    const modal = bootstrap.Modal.getInstance(modalEl);
-    modal?.hide();
+    if (window.bootstrap) {
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      modal?.hide();
+    }
     const chatTrigger = document.querySelector('.dxrad-chat-trigger, #chat-bubble-toggle, [aria-label="Open Chat"]');
     if (chatTrigger) {
       chatTrigger.click();
