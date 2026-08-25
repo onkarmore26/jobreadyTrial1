@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
   <!-- Custom Design System CSS -->
-  <link rel="stylesheet" href="assets/css/style.css?v=9.6">
+  <link rel="stylesheet" href="assets/css/style.css?v=10.1">
 
   <!-- Favicon & PWA Manifest -->
   <link rel="icon" type="image/svg+xml" href="assets/img/logo_sm.svg">
@@ -186,6 +186,9 @@
                         <span class="mega-tech-pill"><i class="fab fa-js-square text-warning"></i> TypeScript</span>
                         <span class="mega-tech-pill"><i class="fas fa-database text-success"></i> Supabase / PG</span>
                         <span class="mega-tech-pill"><i class="fab fa-docker text-primary"></i> Docker Cloud</span>
+                        <button type="button" class="mega-tech-pill mega-tech-pill-more btn-open-all-skills" data-skills-tab="launch" title="View all 35+ candidate skills">
+                          <i class="fas fa-plus text-accent"></i> <span>+ More</span>
+                        </button>
                       </div>
 
                       <div class="mega-tech-highlight mt-2">
@@ -303,6 +306,9 @@
                         <span class="mega-tech-pill"><i class="fas fa-cloud text-primary"></i> Cloud &amp; DevOps</span>
                         <span class="mega-tech-pill"><i class="fas fa-user-tie text-warning"></i> FAANG Prep</span>
                         <span class="mega-tech-pill"><i class="fas fa-rocket text-danger"></i> Micro-SaaS MVPs</span>
+                        <button type="button" class="mega-tech-pill mega-tech-pill-more btn-open-all-skills" data-skills-tab="mentor" title="View all mentor focus tracks">
+                          <i class="fas fa-plus text-accent"></i> <span>+ More</span>
+                        </button>
                       </div>
 
                       <div class="mega-tech-highlight mt-2">
@@ -425,6 +431,9 @@
                         <span class="mega-tech-pill"><i class="fas fa-database text-success"></i> PostgreSQL / Supabase</span>
                         <span class="mega-tech-pill"><i class="fas fa-cloud text-primary"></i> AWS &amp; Cloud</span>
                         <span class="mega-tech-pill"><i class="fas fa-network-wired text-info"></i> REST &amp; GraphQL</span>
+                        <button type="button" class="mega-tech-pill mega-tech-pill-more btn-open-all-skills" data-skills-tab="hire" title="View all enterprise delivery stacks">
+                          <i class="fas fa-plus text-accent"></i> <span>+ More</span>
+                        </button>
                       </div>
 
                       <div class="mega-tech-highlight mt-2">
@@ -1337,74 +1346,217 @@
     </div>
   </section>
 
-  <!-- 9. Student Success Stories / Testimonials -->
+  <!-- 9. Student Success Stories / Testimonials (Horizontal Carousel) -->
   <section id="reviews" class="section-padding">
     <div class="container">
-      <div class="text-center section-header">
-        <span class="badge-pill badge-pill-accent">
-          <i class="fas fa-star text-warning"></i> Real Transformations
-        </span>
-        <h2 class="section-title">What Our Members Say</h2>
-        <p class="section-subtitle">Real students and graduates who found clarity and launched their careers with JobReady.</p>
+      <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+        <div>
+          <span class="badge-pill badge-pill-accent">
+            <i class="fas fa-star text-warning"></i> Real Transformations
+          </span>
+          <h2 class="section-title mb-1">What Our Members Say</h2>
+          <p class="section-subtitle mb-0">Real students and graduates who found clarity, mastered AI workflows, and launched high-earning careers with JobReady.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn-review-nav" id="btnReviewPrev" aria-label="Previous review" title="Previous review">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button type="button" class="btn-review-nav" id="btnReviewNext" aria-label="Next review" title="Next review">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
       </div>
 
-      <div class="row g-4">
-        <div class="col-lg-4 col-md-6">
-          <div class="testimonial-card">
-            <div>
-              <div class="star-rating">
-                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              </div>
-              <p class="testimonial-quote">
-                "I was completely lost in my final year of B.Com with zero practical skills. Phase 1 psychometric counseling gave me clarity, and in Phase 2 I learned AI workflows. Landed my first paid project in 45 days!"
-              </p>
+      <!-- Horizontal Scrollable Track -->
+      <div class="reviews-horizontal-track" id="reviewsTrack">
+        <!-- 1. Makarand Pawar (Green) -->
+        <div class="testimonial-card-horizontal">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="review-outcome-badge success">
+                <i class="fas fa-bolt text-success"></i> 140% Package Bump
+              </span>
+              <span class="review-verified-tag">
+                <i class="fas fa-circle-check text-success me-1"></i> Verified Alum
+              </span>
             </div>
-            <div class="testimonial-author">
-              <div class="author-avatar-initials">RK</div>
-              <div>
-                <h6 class="fw-bold mb-0 text-white">Rohan Kulkarni</h6>
-                <p class="small text-muted mb-0">Tech & Business Graduate</p>
-              </div>
+            <p class="testimonial-quote">
+              "Before JobReady, I was stuck copying generic tutorials that got zero recruiter responses. In Phase 2, my mentor helped me architect production Next.js &amp; AI workflows with verified GitHub PRs. Landed a high-paying full-time role within 6 weeks of Phase 3!"
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar-initials" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: rgba(16, 185, 129, 0.4);">MP</div>
+            <div>
+              <h6 class="fw-bold mb-0 text-white">Makarand Pawar</h6>
+              <p class="small text-muted mb-0">Full Stack &amp; AI Engineer</p>
             </div>
           </div>
         </div>
 
-        <div class="col-lg-4 col-md-6">
-          <div class="testimonial-card">
-            <div>
-              <div class="star-rating">
-                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              </div>
-              <p class="testimonial-quote">
-                "JobReady is completely different from coaching classes. You get direct access to real mentors who review your work. The peer accountability helped me build 4 live portfolio projects."
-              </p>
+        <!-- 2. Onkar More (Red) -->
+        <div class="testimonial-card-horizontal">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="review-outcome-badge accent">
+                <i class="fas fa-microchip text-accent"></i> Scalable Backend Pod
+              </span>
+              <span class="review-verified-tag">
+                <i class="fas fa-circle-check text-success me-1"></i> Verified Alum
+              </span>
             </div>
-            <div class="testimonial-author">
-              <div class="author-avatar-initials" style="background: var(--coral-soft); color: var(--coral);">PS</div>
-              <div>
-                <h6 class="fw-bold mb-0 text-white">Pooja Sharma</h6>
-                <p class="small text-muted mb-0">UI/UX & Ops Specialist</p>
-              </div>
+            <p class="testimonial-quote">
+              "The 1-on-1 psychometric audit in Phase 1 was a game changer. It stopped me from chasing random hype and focused my strengths on scalable backend systems and Docker cloud pipelines. The client deliverables gave me undeniable proof-of-work in technical rounds."
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar-initials" style="background: rgba(240, 87, 54, 0.2); color: #ff7455; border-color: rgba(240, 87, 54, 0.4);">OM</div>
+            <div>
+              <h6 class="fw-bold mb-0 text-white">Onkar More</h6>
+              <p class="small text-muted mb-0">AI Consultant</p>
             </div>
           </div>
         </div>
 
-        <div class="col-lg-4 col-md-6">
-          <div class="testimonial-card">
-            <div>
-              <div class="star-rating">
-                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              </div>
-              <p class="testimonial-quote">
-                "The freelance business framework taught in Phase 3 helped me close 3 international clients. If you are serious about building a real career, JobReady is the best starting point."
-              </p>
+        <!-- 3. Nilisha Shinde (Purple) -->
+        <div class="testimonial-card-horizontal">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="review-outcome-badge purple">
+                <i class="fas fa-rocket text-purple"></i> 2 Startup Retainers
+              </span>
+              <span class="review-verified-tag">
+                <i class="fas fa-circle-check text-success me-1"></i> Verified Alum
+              </span>
             </div>
-            <div class="testimonial-author">
-              <div class="author-avatar-initials" style="background: var(--accent-soft); color: #ff7455;">AM</div>
-              <div>
-                <h6 class="fw-bold mb-0 text-white">Aditya Mehta</h6>
-                <p class="small text-muted mb-0">Independent Consultant</p>
-              </div>
+            <p class="testimonial-quote">
+              "Coming from a non-tech background, I was overwhelmed by AI buzzwords. JobReady taught me practical prompt architecture, Make.com automations, and client dashboard management. I now manage ops workflows for two fast-growing startups!"
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar-initials" style="background: rgba(139, 92, 246, 0.2); color: #a78bfa; border-color: rgba(139, 92, 246, 0.4);">NS</div>
+            <div>
+              <h6 class="fw-bold mb-0 text-white">Nilisha Shinde</h6>
+              <p class="small text-muted mb-0">AI Product Ops &amp; Growth</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Rahul Sahu (Yellow) -->
+        <div class="testimonial-card-horizontal">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="review-outcome-badge warning">
+                <i class="fas fa-chart-line text-warning"></i> 2x Callback Rate
+              </span>
+              <span class="review-verified-tag">
+                <i class="fas fa-circle-check text-success me-1"></i> Verified Alum
+              </span>
+            </div>
+            <p class="testimonial-quote">
+              "JobReady's peer accountability standups kept me disciplined every single morning. Building 3 real-time dashboard deliverables with SQL and Supabase replaced 50 theory lectures. The ATS resume teardown doubled my interview callback rate immediately."
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar-initials" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4);">RS</div>
+            <div>
+              <h6 class="fw-bold mb-0 text-white">Rahul Sahu</h6>
+              <p class="small text-muted mb-0">Data Analyst &amp; BI Specialist</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Mayur Ramchandani (Green) -->
+        <div class="testimonial-card-horizontal">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="review-outcome-badge success">
+                <i class="fas fa-briefcase text-success"></i> High-Ticket Retainers
+              </span>
+              <span class="review-verified-tag">
+                <i class="fas fa-circle-check text-success me-1"></i> Verified Alum
+              </span>
+            </div>
+            <p class="testimonial-quote">
+              "The Phase 3 client pipeline playbook is worth 10x the effort. Instead of bidding for lowball gigs on freelance sites, the mentors guided me on packaging high-ticket retainers. Closed 2 retainer contracts in my first month of client pod deployment."
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar-initials" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: rgba(16, 185, 129, 0.4);">MR</div>
+            <div>
+              <h6 class="fw-bold mb-0 text-white">Mayur Ramchandani</h6>
+              <p class="small text-muted mb-0">Independent Consultant</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Ankit Gupta (Red) -->
+        <div class="testimonial-card-horizontal">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="review-outcome-badge accent">
+                <i class="fas fa-robot text-accent"></i> Production AI Pod
+              </span>
+              <span class="review-verified-tag">
+                <i class="fas fa-circle-check text-success me-1"></i> Verified Alum
+              </span>
+            </div>
+            <p class="testimonial-quote">
+              "Zero dummy to-do apps—everything we built in Phase 2 solved actual operational bottlenecks using modern LLMs and vector search. Having mentor-backed escrow milestones in Phase 3 gave me complete security while earning verified project stipends."
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar-initials" style="background: rgba(240, 87, 54, 0.2); color: #ff7455; border-color: rgba(240, 87, 54, 0.4);">AG</div>
+            <div>
+              <h6 class="fw-bold mb-0 text-white">Ankit Gupta</h6>
+              <p class="small text-muted mb-0">AI Automation Specialist</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Dyneshwar Khedkar (Purple) -->
+        <div class="testimonial-card-horizontal">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="review-outcome-badge purple">
+                <i class="fas fa-globe text-purple"></i> Live Deployed Systems
+              </span>
+              <span class="review-verified-tag">
+                <i class="fas fa-circle-check text-success me-1"></i> Verified Alum
+              </span>
+            </div>
+            <p class="testimonial-quote">
+              "I transitioned from an academic mindset to thinking like a product builder. The live corporate sprint pods simulated real tech team dynamics with daily standups and sprint reviews. Recruiters were blown away by my live deployed URLs instead of PDF resumes."
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar-initials" style="background: rgba(139, 92, 246, 0.2); color: #a78bfa; border-color: rgba(139, 92, 246, 0.4);">DK</div>
+            <div>
+              <h6 class="fw-bold mb-0 text-white">Dyneshwar Khedkar</h6>
+              <p class="small text-muted mb-0">Full Stack Web Engineer</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Saurabh Sahita (Yellow) -->
+        <div class="testimonial-card-horizontal">
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="review-outcome-badge warning">
+                <i class="fas fa-shield-halved text-warning"></i> Production PRs Merged
+              </span>
+              <span class="review-verified-tag">
+                <i class="fas fa-circle-check text-success me-1"></i> Verified Alum
+              </span>
+            </div>
+            <p class="testimonial-quote">
+              "The direct PR code reviews with senior engineering leaders gave me the exact confidence I needed. They don't just teach syntax—they teach enterprise system design, edge-case debugging, and communication. Best career decision of my graduation year."
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar-initials" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4);">SS</div>
+            <div>
+              <h6 class="fw-bold mb-0 text-white">Saurabh Sahita</h6>
+              <p class="small text-muted mb-0">Software Systems Associate</p>
             </div>
           </div>
         </div>
@@ -1456,82 +1608,7 @@
     </div>
   </section>
 
-  <!-- 11. FAQ Section -->
-  <section class="section-padding">
-    <div class="container">
-      <div class="text-center section-header">
-        <span class="badge-pill badge-pill-accent">
-          <i class="fas fa-question-circle"></i> Got Questions?
-        </span>
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-subtitle">Everything you need to know about joining JobReady and booking your session.</p>
-      </div>
-
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <div class="accordion" id="faqAccordion">
-            <!-- Item 1 -->
-            <div class="accordion-item faq-accordion-item">
-              <h2 class="accordion-header" id="faqHeading1">
-                <button class="accordion-button faq-accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="true" aria-controls="faqCollapse1">
-                  What happens during the Free Career Counseling call?
-                </button>
-              </h2>
-              <div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
-                <div class="accordion-body faq-accordion-body">
-                  During this 30-minute private session, a senior mentor evaluates your educational background, interests, and current challenges. We outline a clear 3-phase roadmap suited to your goals and explain how the community will support your execution.
-                </div>
-              </div>
-            </div>
-
-            <!-- Item 2 -->
-            <div class="accordion-item faq-accordion-item">
-              <h2 class="accordion-header" id="faqHeading2">
-                <button class="accordion-button faq-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
-                  Is JobReady available online and for all locations?
-                </button>
-              </h2>
-              <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
-                <div class="accordion-body faq-accordion-body">
-                  Yes! JobReady operates nationwide with fully interactive live online mentorship cohorts, daily accountability standups, and digital project reviews. You can join from anywhere with a laptop and internet connection.
-                </div>
-              </div>
-            </div>
-
-            <!-- Item 3 -->
-            <div class="accordion-item faq-accordion-item">
-              <h2 class="accordion-header" id="faqHeading3">
-                <button class="accordion-button faq-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
-                  Do I need prior technical or coding experience?
-                </button>
-              </h2>
-              <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
-                <div class="accordion-body faq-accordion-body">
-                  Not at all. JobReady offers specialized pathways tailored to diverse backgrounds—whether you are from Commerce, Arts, Management, or Engineering. We teach you modern AI workflows, no-code automation, digital operations, and real-world execution from scratch.
-                </div>
-              </div>
-            </div>
-
-            <!-- Item 4 -->
-            <div class="accordion-item faq-accordion-item">
-              <h2 class="accordion-header" id="faqHeading4">
-                <button class="accordion-button faq-accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
-                  How does Phase 3 Live Project placement work?
-                </button>
-              </h2>
-              <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
-                <div class="accordion-body faq-accordion-body">
-                  In Phase 3, you are placed onto live project pods with partner companies, startups, or given client briefs. You work under mentor supervision, deliver verified outcomes, earn stipends or freelance fees, and receive verified employer recommendations.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 12. Contact Section -->
+  <!-- 11. Contact Section -->
   <section id="contact" class="section-padding bg-subtle-section">
     <div class="container">
       <div class="row g-5">
@@ -1854,6 +1931,257 @@
     <button class="btn btn-primary w-100 btn-open-booking" data-plan="Mobile Quick Booking">
       <span>Book Free Counseling</span>
     </button>
+  </div>
+
+  <!-- 17.5. All Skills & Toolchains Catalog Modal -->
+  <div class="modal fade modal-custom modal-skills-catalog" id="allSkillsModal" tabindex="-1" aria-labelledby="allSkillsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-3">
+            <div class="skills-modal-icon-wrap">
+              <i class="fas fa-layer-group text-accent"></i>
+            </div>
+            <div>
+              <h5 class="modal-title fw-bold text-white mb-0" id="allSkillsModalLabel">All Skills &amp; Technology Stacks</h5>
+              <p class="small text-muted mb-0">Production toolchains, mentor focus areas, and enterprise delivery stacks</p>
+            </div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4 pt-3">
+          <!-- Filter Tabs for 3 Tracks -->
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+            <ul class="nav nav-pills skills-catalog-pills" id="skillsNavPills" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pill-launch-tab" data-bs-toggle="pill" data-bs-target="#tab-skills-launch" type="button" role="tab" aria-controls="tab-skills-launch" aria-selected="true">
+                  <i class="fas fa-rocket me-1 text-accent"></i> Candidate Tech &amp; AI Stack
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pill-mentor-tab" data-bs-toggle="pill" data-bs-target="#tab-skills-mentor" type="button" role="tab" aria-controls="tab-skills-mentor" aria-selected="false">
+                  <i class="fas fa-chalkboard-teacher me-1 text-info"></i> Mentor Focus Tracks
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pill-hire-tab" data-bs-toggle="pill" data-bs-target="#tab-skills-hire" type="button" role="tab" aria-controls="tab-skills-hire" aria-selected="false">
+                  <i class="fas fa-building me-1 text-success"></i> Enterprise Delivery Stacks
+                </button>
+              </li>
+            </ul>
+
+            <!-- Search bar -->
+            <div class="skills-search-wrap">
+              <i class="fas fa-search text-muted"></i>
+              <input type="text" class="form-control form-control-sm" id="skillsSearchInput" placeholder="Filter skills...">
+            </div>
+          </div>
+
+          <!-- Tab Content -->
+          <div class="tab-content" id="skillsTabContent">
+            <!-- 1. Candidate Tech & AI Stack -->
+            <div class="tab-pane fade show active" id="tab-skills-launch" role="tabpanel" aria-labelledby="pill-launch-tab">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fas fa-robot text-primary me-2"></i>AI Workflows &amp; Toolchains</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fas fa-bolt text-accent"></i> Cursor AI</span>
+                      <span class="skill-tag"><i class="fas fa-code-branch text-primary"></i> GitHub Copilot</span>
+                      <span class="skill-tag"><i class="fas fa-brain text-warning"></i> OpenAI GPT-4o API</span>
+                      <span class="skill-tag"><i class="fas fa-sparkles text-info"></i> Claude 3.5 Sonnet</span>
+                      <span class="skill-tag"><i class="fas fa-link text-success"></i> LangChain / LlamaIndex</span>
+                      <span class="skill-tag"><i class="fas fa-cube text-primary"></i> Vector Embeddings</span>
+                      <span class="skill-tag"><i class="fas fa-terminal text-secondary"></i> Prompt Architecture</span>
+                      <span class="skill-tag"><i class="fas fa-wand-magic-sparkles text-warning"></i> v0 by Vercel</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fab fa-react text-info me-2"></i>Frontend &amp; Full-Stack Web</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fab fa-react text-info"></i> Next.js 15 (App Router)</span>
+                      <span class="skill-tag"><i class="fab fa-react text-primary"></i> React 19</span>
+                      <span class="skill-tag"><i class="fab fa-js-square text-warning"></i> TypeScript</span>
+                      <span class="skill-tag"><i class="fab fa-css3-alt text-info"></i> Tailwind CSS &amp; UI</span>
+                      <span class="skill-tag"><i class="fas fa-mobile-alt text-success"></i> Responsive Web Apps</span>
+                      <span class="skill-tag"><i class="fas fa-database text-warning"></i> Zustand / Redux</span>
+                      <span class="skill-tag"><i class="fas fa-layer-group text-primary"></i> Server Components</span>
+                      <span class="skill-tag"><i class="fas fa-bolt text-accent"></i> Web Vitals &amp; SEO</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fab fa-node-js text-success me-2"></i>Backend &amp; API Architecture</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fab fa-node text-success"></i> Node.js &amp; Express</span>
+                      <span class="skill-tag"><i class="fab fa-python text-warning"></i> Python FastAPI</span>
+                      <span class="skill-tag"><i class="fas fa-network-wired text-primary"></i> RESTful Architecture</span>
+                      <span class="skill-tag"><i class="fas fa-project-diagram text-danger"></i> GraphQL APIs</span>
+                      <span class="skill-tag"><i class="fas fa-plug text-info"></i> WebSockets &amp; Real-Time</span>
+                      <span class="skill-tag"><i class="fas fa-key text-warning"></i> JWT &amp; OAuth 2.0</span>
+                      <span class="skill-tag"><i class="fas fa-shield-alt text-success"></i> Microservices</span>
+                      <span class="skill-tag"><i class="fas fa-file-code text-secondary"></i> Swagger / OpenAPI</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fas fa-database text-warning me-2"></i>Databases, Cloud &amp; DevOps</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fas fa-bolt text-success"></i> Supabase</span>
+                      <span class="skill-tag"><i class="fas fa-database text-primary"></i> PostgreSQL</span>
+                      <span class="skill-tag"><i class="fas fa-leaf text-success"></i> MongoDB Atlas</span>
+                      <span class="skill-tag"><i class="fas fa-memory text-danger"></i> Redis Caching</span>
+                      <span class="skill-tag"><i class="fab fa-docker text-primary"></i> Docker Containers</span>
+                      <span class="skill-tag"><i class="fab fa-aws text-warning"></i> AWS (S3, EC2, Lambda)</span>
+                      <span class="skill-tag"><i class="fas fa-globe text-dark-emphasis"></i> Vercel Edge</span>
+                      <span class="skill-tag"><i class="fab fa-github text-white"></i> GitHub Actions CI/CD</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Mentor Focus Tracks -->
+            <div class="tab-pane fade" id="tab-skills-mentor" role="tabpanel" aria-labelledby="pill-mentor-tab">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fas fa-sitemap text-info me-2"></i>System Design &amp; Architecture</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fas fa-server text-primary"></i> Distributed Systems</span>
+                      <span class="skill-tag"><i class="fas fa-chart-area text-warning"></i> High-Concurrency Scaling</span>
+                      <span class="skill-tag"><i class="fas fa-database text-success"></i> Database Sharding &amp; Indexing</span>
+                      <span class="skill-tag"><i class="fas fa-shield-alt text-info"></i> Security &amp; Compliance</span>
+                      <span class="skill-tag"><i class="fas fa-network-wired text-accent"></i> API Gateway &amp; Mesh</span>
+                      <span class="skill-tag"><i class="fas fa-sync-alt text-danger"></i> Event-Driven Architecture</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fas fa-brain text-accent me-2"></i>AI &amp; Applied ML Leadership</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fas fa-robot text-primary"></i> Production RAG Systems</span>
+                      <span class="skill-tag"><i class="fas fa-sliders-h text-warning"></i> LLM Fine-Tuning</span>
+                      <span class="skill-tag"><i class="fas fa-cogs text-info"></i> Autonomous Agent Pods</span>
+                      <span class="skill-tag"><i class="fas fa-layer-group text-success"></i> Vector DB Benchmarks</span>
+                      <span class="skill-tag"><i class="fas fa-microchip text-danger"></i> MLOps &amp; Model Observability</span>
+                      <span class="skill-tag"><i class="fas fa-calculator text-primary"></i> AI Token &amp; Cost Optimization</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fas fa-user-tie text-warning me-2"></i>FAANG &amp; High-Ticket Interview Prep</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fas fa-code text-success"></i> LeetCode DSA Patterns</span>
+                      <span class="skill-tag"><i class="fas fa-laptop-code text-info"></i> Live Mock Coding Rounds</span>
+                      <span class="skill-tag"><i class="fas fa-chalkboard text-warning"></i> Whiteboard System Design</span>
+                      <span class="skill-tag"><i class="fas fa-comments text-accent"></i> Behavioral (STAR Method)</span>
+                      <span class="skill-tag"><i class="fas fa-file-invoice text-primary"></i> High-Conviction Resume Teardown</span>
+                      <span class="skill-tag"><i class="fas fa-handshake text-success"></i> Salary &amp; Equity Negotiation</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fas fa-rocket text-danger me-2"></i>Micro-SaaS &amp; Tech Leadership</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fas fa-lightbulb text-warning"></i> MVP Product Scoping</span>
+                      <span class="skill-tag"><i class="fas fa-users-cog text-info"></i> Agile Pod Leadership</span>
+                      <span class="skill-tag"><i class="fas fa-credit-card text-success"></i> Stripe SaaS Billing</span>
+                      <span class="skill-tag"><i class="fas fa-briefcase text-primary"></i> Freelance Retainer Strategy</span>
+                      <span class="skill-tag"><i class="fas fa-file-contract text-danger"></i> Client Contract Pricing</span>
+                      <span class="skill-tag"><i class="fas fa-star text-accent"></i> Personal Brand &amp; Authority</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Enterprise Delivery Stacks -->
+            <div class="tab-pane fade" id="tab-skills-hire" role="tabpanel" aria-labelledby="pill-hire-tab">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fas fa-robot text-primary me-2"></i>AI Automation &amp; Agentic Systems</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fas fa-headset text-success"></i> Customer Ops AI Agents</span>
+                      <span class="skill-tag"><i class="fas fa-file-alt text-warning"></i> Intelligent Document OCR</span>
+                      <span class="skill-tag"><i class="fas fa-search text-info"></i> Enterprise Semantic Search</span>
+                      <span class="skill-tag"><i class="fas fa-bullhorn text-accent"></i> AI Marketing Pipelines</span>
+                      <span class="skill-tag"><i class="fas fa-code-merge text-primary"></i> Multi-Model Agent Orchestration</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fas fa-cubes text-info me-2"></i>Full-Stack Production Stacks</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fab fa-react text-info"></i> Next.js 15 + TypeScript</span>
+                      <span class="skill-tag"><i class="fab fa-python text-warning"></i> Python FastAPI Services</span>
+                      <span class="skill-tag"><i class="fas fa-database text-success"></i> PostgreSQL / Supabase</span>
+                      <span class="skill-tag"><i class="fas fa-credit-card text-primary"></i> Stripe &amp; Razorpay Engines</span>
+                      <span class="skill-tag"><i class="fas fa-lock text-danger"></i> Enterprise RBAC &amp; Auth</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fas fa-cloud text-warning me-2"></i>Cloud, DevOps &amp; Data Ingestion</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fab fa-aws text-warning"></i> AWS Serverless Architecture</span>
+                      <span class="skill-tag"><i class="fab fa-docker text-primary"></i> Docker / Kubernetes</span>
+                      <span class="skill-tag"><i class="fas fa-stream text-info"></i> ETL &amp; Event Pipelines</span>
+                      <span class="skill-tag"><i class="fas fa-chart-line text-success"></i> Datadog / Grafana Monitoring</span>
+                      <span class="skill-tag"><i class="fas fa-shield-virus text-danger"></i> Automated Security Audits</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="skills-group-card">
+                    <h6 class="skills-group-title"><i class="fas fa-shield-check text-success me-2"></i>Delivery Guarantees &amp; Escrow</h6>
+                    <div class="skills-badge-list">
+                      <span class="skill-tag"><i class="fas fa-code-branch text-primary"></i> Senior PR Reviews</span>
+                      <span class="skill-tag"><i class="fas fa-hand-holding-usd text-success"></i> 100% Escrow Protection</span>
+                      <span class="skill-tag"><i class="fas fa-file-contract text-warning"></i> NDA &amp; IP Assignment</span>
+                      <span class="skill-tag"><i class="fas fa-vial text-info"></i> Automated QA Test Suites</span>
+                      <span class="skill-tag"><i class="fas fa-box-open text-accent"></i> Containerized Handover</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Action Banner -->
+          <div class="skills-modal-cta-box mt-3 p-3 rounded-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div>
+              <div class="fw-bold text-accent small"><i class="fas fa-graduation-cap me-1"></i> Ready to master these skills or deploy them in client pods?</div>
+              <p class="small text-muted mb-0">Join JobReady cohorts to build verified proof-of-work with 1-on-1 senior mentorship.</p>
+            </div>
+            <button class="btn btn-accent btn-sm px-3 py-2 fw-bold btn-open-booking" data-plan="Skills Mastery Program">
+              <span>Book Free Strategy Call</span>
+              <i class="fas fa-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- 18. AI Knowledge Hub & Search Engine Modal (Clean Sidebar + ChatGPT Right Canvas) -->
@@ -2411,7 +2739,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <!-- Application Controller -->
-  <script src="assets/js/app.js?v=6.3"></script>
+  <script src="assets/js/app.js?v=6.5"></script>
 
   <!-- AI Chatbot Embed -->
   <script src="https://dxrad.in:3006/chatbot/embed.js" data-client-id="11" defer></script>

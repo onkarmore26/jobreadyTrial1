@@ -2254,7 +2254,7 @@ img {
 
 .tool-tag {
   display: inline-block;
-  padding: 4px 10px;
+  padding: 4px 11px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-sm);
@@ -2265,6 +2265,16 @@ img {
   color: var(--text-muted);
   margin-right: 6px;
   margin-bottom: 6px;
+  transition: all var(--transition-fast);
+  cursor: default;
+}
+
+.tool-tag:hover {
+  background: rgba(240, 87, 54, 0.16);
+  border-color: rgba(240, 87, 54, 0.5);
+  color: #ff856b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(240, 87, 54, 0.25);
 }
 
 /* ==========================================================================
@@ -2515,6 +2525,158 @@ img {
   background: rgba(22, 35, 64, 0.8);
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
   border-color: rgba(240, 87, 54, 0.35);
+}
+
+/* Reviews Horizontal Carousel */
+.reviews-horizontal-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 10px 4px 24px 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(240, 87, 54, 0.45) transparent;
+}
+
+.reviews-horizontal-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.reviews-horizontal-track::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.reviews-horizontal-track::-webkit-scrollbar-thumb {
+  background: rgba(240, 87, 54, 0.45);
+  border-radius: 10px;
+}
+
+.testimonial-card-horizontal {
+  flex: 0 0 380px;
+  max-width: 400px;
+  scroll-snap-align: start;
+  background: rgba(16, 25, 46, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 34px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-normal);
+}
+
+.testimonial-card-horizontal:hover {
+  transform: translateY(-6px);
+  background: rgba(22, 35, 64, 0.85);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+  border-color: rgba(240, 87, 54, 0.35);
+}
+
+.btn-review-nav {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-review-nav:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 4px 14px rgba(240, 87, 54, 0.4);
+}
+
+@media (max-width: 576px) {
+  .testimonial-card-horizontal {
+    flex: 0 0 310px;
+    max-width: 320px;
+    padding: 24px 20px;
+  }
+}
+
+/* Review Outcome Badges */
+.review-outcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-white);
+  transition: all var(--transition-fast);
+}
+
+.review-outcome-badge.accent {
+  background: rgba(240, 87, 54, 0.12);
+  border-color: rgba(240, 87, 54, 0.35);
+  color: #ff856b;
+}
+
+.review-outcome-badge.info {
+  background: rgba(2, 132, 199, 0.12);
+  border-color: rgba(2, 132, 199, 0.35);
+  color: #38bdf8;
+}
+
+.review-outcome-badge.pink {
+  background: rgba(236, 72, 153, 0.12);
+  border-color: rgba(236, 72, 153, 0.35);
+  color: #f472b6;
+}
+
+.review-outcome-badge.success {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.review-outcome-badge.purple {
+  background: rgba(139, 92, 246, 0.12);
+  border-color: rgba(139, 92, 246, 0.35);
+  color: #c084fc;
+}
+
+.review-outcome-badge.warning {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+
+.review-outcome-badge.cyan {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.35);
+  color: #22d3ee;
+}
+
+.review-outcome-badge.indigo {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+}
+
+.review-verified-tag {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
 }
 
 .star-rating {
@@ -3684,6 +3846,154 @@ img {
   border: 1px solid rgba(240, 87, 54, 0.30);
 }
 
+/* ==========================================================================
+   All Skills & Toolchains Catalog Modal & Navbar More Pill
+   ========================================================================== */
+.mega-tech-pill-more {
+  background: rgba(240, 87, 54, 0.12) !important;
+  border: 1px dashed var(--accent) !important;
+  color: #ff7455 !important;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mega-tech-pill-more:hover {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border-style: solid !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(240, 87, 54, 0.35);
+}
+
+.modal-skills-catalog .modal-content {
+  background: #0b1120;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.modal-skills-catalog .modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 18px 24px;
+}
+
+.skills-modal-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: rgba(240, 87, 54, 0.15);
+  border: 1px solid rgba(240, 87, 54, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.skills-catalog-pills .nav-link {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  transition: all var(--transition-fast);
+}
+
+.skills-catalog-pills .nav-link:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.skills-catalog-pills .nav-link.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(240, 87, 54, 0.3);
+}
+
+.skills-search-wrap {
+  position: relative;
+  min-width: 180px;
+}
+
+.skills-search-wrap i {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+}
+
+.skills-search-wrap input {
+  padding-left: 28px;
+  background: #070d18;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+}
+
+.skills-search-wrap input:focus {
+  background: #070d18;
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(240, 87, 54, 0.2);
+}
+
+.skills-group-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  height: 100%;
+}
+
+.skills-group-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.skills-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-tag {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.skill-tag:hover {
+  background: rgba(240, 87, 54, 0.15);
+  border-color: rgba(240, 87, 54, 0.35);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.skills-modal-cta-box {
+  background: rgba(240, 87, 54, 0.10);
+  border: 1px solid rgba(240, 87, 54, 0.30);
+}
+
 .ai-highlight-box {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -3984,6 +4294,234 @@ img {
 [data-theme="light"] .ats-cta-box {
   background: #fff1ee !important;
   border-color: rgba(240, 87, 54, 0.25) !important;
+}
+
+[data-theme="light"] .mega-tech-pill-more {
+  background: #fff1ee !important;
+  border-color: var(--accent) !important;
+  color: #bf2e10 !important;
+}
+
+[data-theme="light"] .mega-tech-pill-more:hover {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .modal-skills-catalog .modal-content {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .modal-skills-catalog .modal-header {
+  border-bottom-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .skills-catalog-pills .nav-link {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #475569 !important;
+}
+
+[data-theme="light"] .skills-catalog-pills .nav-link.active {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .skills-search-wrap input {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .skills-group-card {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] .skills-group-title {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .skill-tag {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+[data-theme="light"] .skill-tag:hover {
+  background: #fff1ee !important;
+  border-color: var(--accent) !important;
+  color: #bf2e10 !important;
+}
+
+[data-theme="light"] .skills-modal-cta-box {
+  background: #fff1ee !important;
+  border-color: rgba(240, 87, 54, 0.25) !important;
+}
+
+[data-theme="light"] .testimonial-card-horizontal {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+}
+
+[data-theme="light"] .testimonial-card-horizontal:hover {
+  border-color: var(--accent) !important;
+  box-shadow: 0 12px 30px rgba(240, 87, 54, 0.12) !important;
+}
+
+[data-theme="light"] .btn-review-nav {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .btn-review-nav:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .reviews-horizontal-track::-webkit-scrollbar-track {
+  background: #e2e8f0 !important;
+}
+
+[data-theme="light"] .reviews-horizontal-track::-webkit-scrollbar-thumb {
+  background: rgba(240, 87, 54, 0.5) !important;
+}
+
+[data-theme="light"] .review-outcome-badge {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .review-outcome-badge.accent {
+  background: #fff1ee !important;
+  border-color: rgba(240, 87, 54, 0.3) !important;
+  color: #bf2e10 !important;
+}
+
+[data-theme="light"] .review-outcome-badge.info {
+  background: #f0f9ff !important;
+  border-color: rgba(2, 132, 199, 0.3) !important;
+  color: #0284c7 !important;
+}
+
+[data-theme="light"] .review-outcome-badge.pink {
+  background: #fdf2f8 !important;
+  border-color: rgba(236, 72, 153, 0.3) !important;
+  color: #db2777 !important;
+}
+
+[data-theme="light"] .review-outcome-badge.success {
+  background: #ecfdf5 !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  color: #059669 !important;
+}
+
+[data-theme="light"] .review-outcome-badge.purple {
+  background: #faf5ff !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+  color: #7c3aed !important;
+}
+
+[data-theme="light"] .review-outcome-badge.warning {
+  background: #fffbeb !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  color: #d97706 !important;
+}
+
+[data-theme="light"] .review-outcome-badge.cyan {
+  background: #ecfeff !important;
+  border-color: rgba(6, 182, 212, 0.3) !important;
+  color: #0891b2 !important;
+}
+
+[data-theme="light"] .review-outcome-badge.indigo {
+  background: #eef2ff !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+  color: #4f46e5 !important;
+}
+
+/* Floating "Let's Connect" Multi-Channel Widget in Light Mode */
+[data-theme="light"] .connect-pill-container {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 14px 35px -5px rgba(15, 23, 42, 0.12), 
+              0 0 20px -3px rgba(48, 73, 116, 0.08) !important;
+}
+
+[data-theme="light"] .connect-pill-container:hover {
+  border-color: rgba(240, 87, 54, 0.4) !important;
+  box-shadow: 0 18px 45px -5px rgba(15, 23, 42, 0.18), 
+              0 0 30px -2px rgba(240, 87, 54, 0.2) !important;
+}
+
+[data-theme="light"] .connect-title {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .connect-divider {
+  background: #cbd5e1 !important;
+}
+
+[data-theme="light"] .connect-action-btn {
+  background: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #475569 !important;
+}
+
+/* WhatsApp Hover -> Green */
+[data-theme="light"] .connect-btn-wa:hover {
+  background: #25d366 !important;
+  border-color: #25d366 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.45) !important;
+}
+
+/* Call Hover -> Blue */
+[data-theme="light"] .connect-btn-phone:hover {
+  background: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.45) !important;
+}
+
+/* Email Hover -> Shade of Orange */
+[data-theme="light"] .connect-btn-mail:hover {
+  background: #f05736 !important;
+  border-color: #f05736 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 15px rgba(240, 87, 54, 0.45) !important;
+}
+
+[data-theme="light"] .connect-action-btn .connect-tooltip {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #334155 !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2) !important;
+}
+
+/* Contact Info Rows in #contact section */
+[data-theme="light"] .contact-info-row:hover {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Roadmap Tool Tags in Light Mode */
+[data-theme="light"] .tool-tag {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+[data-theme="light"] .tool-tag:hover {
+  background: #fff1ee !important;
+  border-color: var(--accent) !important;
+  color: #bf2e10 !important;
+  box-shadow: 0 4px 12px rgba(240, 87, 54, 0.2) !important;
 }
 
 [data-theme="light"] .ai-highlight-box,

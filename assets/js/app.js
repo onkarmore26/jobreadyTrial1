@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initLoginModal();
   initContactForm();
   initAiKnowledgeHub();
+  initSkillsModal();
+  initReviewsCarousel();
   initScrollAnimations();
 });
 
@@ -1425,6 +1427,146 @@ Experience:
     if (chatTrigger) {
       chatTrigger.click();
     }
+  });
+}
+
+/* ==========================================================================
+   12. All Skills & Toolchains Catalog Modal Controller
+   ========================================================================== */
+function initSkillsModal() {
+  const skillsModalEl = document.getElementById('allSkillsModal');
+  const openButtons = document.querySelectorAll('.btn-open-all-skills');
+  const searchInput = document.getElementById('skillsSearchInput');
+
+  if (!skillsModalEl) return;
+
+  openButtons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      // Close any open mega menu dropdowns cleanly
+      document.querySelectorAll('.dropdown-mega .dropdown-menu.show').forEach((menu) => {
+        menu.classList.remove('show');
+      });
+      document.querySelectorAll('.dropdown-mega > a').forEach((toggle) => {
+        toggle.classList.remove('show');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+
+      const track = btn.getAttribute('data-skills-tab') || 'launch';
+      let targetTabId = 'pill-launch-tab';
+      if (track === 'mentor') targetTabId = 'pill-mentor-tab';
+      if (track === 'hire') targetTabId = 'pill-hire-tab';
+
+      const targetTabBtn = document.getElementById(targetTabId);
+      if (targetTabBtn && window.bootstrap) {
+        const tabTrigger = new bootstrap.Tab(targetTabBtn);
+        tabTrigger.show();
+      }
+
+      if (window.bootstrap) {
+        const modal = bootstrap.Modal.getOrCreateInstance(skillsModalEl);
+        modal.show();
+      }
+
+      // Reset search filter
+      if (searchInput) {
+        searchInput.value = '';
+        filterSkills('');
+      }
+    });
+  });
+
+  function filterSkills(query) {
+    const q = (query || '').toLowerCase().trim();
+    const activeTab = document.querySelector('#skillsTabContent .tab-pane.active') || document.getElementById('tab-skills-launch');
+    if (!activeTab) return;
+
+    const cards = activeTab.querySelectorAll('.skills-group-card');
+    cards.forEach((card) => {
+      const tags = card.querySelectorAll('.skill-tag');
+      let cardHasMatch = false;
+
+      tags.forEach((tag) => {
+        const text = tag.textContent.toLowerCase();
+        if (!q || text.includes(q)) {
+          tag.style.display = 'inline-flex';
+          cardHasMatch = true;
+        } else {
+          tag.style.display = 'none';
+        }
+      });
+
+      const cardCol = card.closest('.col-md-6') || card;
+      if (!q || cardHasMatch) {
+        cardCol.style.display = 'block';
+      } else {
+        cardCol.style.display = 'none';
+      }
+    });
+  }
+
+  searchInput?.addEventListener('input', (e) => {
+    filterSkills(e.target.value);
+  });
+
+  // When tab changes, re-apply search filter
+  document.querySelectorAll('#skillsNavPills button[data-bs-toggle="pill"]').forEach((tabBtn) => {
+    tabBtn.addEventListener('shown.bs.tab', () => {
+      filterSkills(searchInput?.value || '');
+    });
+  });
+}
+
+/* ==========================================================================
+   13. Horizontal Reviews Carousel Controller
+   ========================================================================== */
+function initReviewsCarousel() {
+  const track = document.getElementById('reviewsTrack');
+  const btnPrev = document.getElementById('btnReviewPrev');
+  const btnNext = document.getElementById('btnReviewNext');
+
+  if (!track) return;
+
+  const scrollAmount = 410;
+
+  btnPrev?.addEventListener('click', () => {
+    track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+  });
+
+  btnNext?.addEventListener('click', () => {
+    track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  });
+
+  // Mouse drag to scroll support
+  let isDown = false;
+  let startX = 0;
+  let scrollLeft = 0;
+
+  track.addEventListener('mousedown', (e) => {
+    isDown = true;
+    startX = e.pageX - track.offsetLeft;
+    scrollLeft = track.scrollLeft;
+    track.style.cursor = 'grabbing';
+  });
+
+  track.addEventListener('mouseleave', () => {
+    isDown = false;
+    track.style.cursor = 'grab';
+  });
+
+  track.addEventListener('mouseup', () => {
+    isDown = false;
+    track.style.cursor = 'grab';
+  });
+
+  track.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - track.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    track.scrollLeft = scrollLeft - walk;
   });
 }
 

@@ -1,1 +1,4 @@
 .backup_base2/
+.backup_stage*/
+.backup_*
+node_modules/
