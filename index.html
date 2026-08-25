@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
   <!-- Custom Design System CSS -->
-  <link rel="stylesheet" href="assets/css/style.css?v=6.0">
+  <link rel="stylesheet" href="assets/css/style.css?v=6.3">
 
   <!-- Favicon & PWA Manifest -->
   <link rel="icon" type="image/svg+xml" href="assets/img/logo_sm.svg">
@@ -66,16 +66,6 @@
     <div class="matrix-glow-beam"></div>
   </div>
 
-  <!-- 1. Top Utility Bar (Clean Right-Aligned Portals) -->
-  <div class="top-notice-bar">
-    <div class="container d-flex justify-content-end align-items-center">
-      <div class="d-flex align-items-center gap-3">
-        <a href="#login" class="btn-login-trigger" data-type="Partner"><i class="fas fa-handshake me-1"></i> Partner Portal</a>
-        <span class="text-white-50">|</span>
-        <a href="#login" class="btn-login-trigger" data-type="Community"><i class="fas fa-user-circle me-1"></i> Member Login</a>
-      </div>
-    </div>
-  </div>
 
   <!-- 2. Sticky Glass Navbar -->
   <nav class="navbar navbar-expand-lg site-navbar" id="mainNavbar">
@@ -354,38 +344,6 @@
                   <div class="col-lg-8">
                     <div class="row g-2">
                       <div class="col-sm-6 mega-col-divider">
-                        <span class="mega-col-label"><i class="fas fa-briefcase me-1 text-primary"></i> For Companies &amp; Hiring</span>
-                        
-                        <a href="#audience" class="mega-feature-card">
-                          <div class="mega-icon-box">
-                            <i class="fas fa-user-check"></i>
-                          </div>
-                          <div>
-                            <h6 class="mega-card-title">Pre-Evaluated AI Talent</h6>
-                            <p class="mega-card-desc">Review objective 4+21 &amp; 60-day assessment scorecards before interviewing.</p>
-                          </div>
-                        </a>
-                        <a href="#about" class="mega-feature-card">
-                          <div class="mega-icon-box">
-                            <i class="fas fa-laptop-code"></i>
-                          </div>
-                          <div>
-                            <h6 class="mega-card-title">Rapid Project Outsourcing</h6>
-                            <p class="mega-card-desc">Deploy production software &amp; AI workflows built by vetted engineers without agency markup.</p>
-                          </div>
-                        </a>
-                        <a href="#contact" class="mega-feature-card">
-                          <div class="mega-icon-box">
-                            <i class="fas fa-file-contract"></i>
-                          </div>
-                          <div>
-                            <h6 class="mega-card-title">Integrated Legal &amp; NDA</h6>
-                            <p class="mega-card-desc">Automated contract generation, digital e-signatures &amp; milestone-backed sign-offs.</p>
-                          </div>
-                        </a>
-                      </div>
-
-                      <div class="col-sm-6">
                         <span class="mega-col-label"><i class="fas fa-laptop me-1 text-accent"></i> For Freelancers &amp; Builders</span>
                         
                         <a href="#program" class="mega-feature-card" data-switch-phase="3">
@@ -413,6 +371,38 @@
                           <div>
                             <h6 class="mega-card-title">Protected Escrow Payouts</h6>
                             <p class="mega-card-desc">Work with total peace of mind; milestones are pre-funded before work begins.</p>
+                          </div>
+                        </a>
+                      </div>
+
+                      <div class="col-sm-6">
+                        <span class="mega-col-label"><i class="fas fa-briefcase me-1 text-primary"></i> For Companies &amp; Hiring</span>
+                        
+                        <a href="#audience" class="mega-feature-card">
+                          <div class="mega-icon-box">
+                            <i class="fas fa-user-check"></i>
+                          </div>
+                          <div>
+                            <h6 class="mega-card-title">Pre-Evaluated AI Talent</h6>
+                            <p class="mega-card-desc">Review objective 4+21 &amp; 60-day assessment scorecards before interviewing.</p>
+                          </div>
+                        </a>
+                        <a href="#about" class="mega-feature-card">
+                          <div class="mega-icon-box">
+                            <i class="fas fa-laptop-code"></i>
+                          </div>
+                          <div>
+                            <h6 class="mega-card-title">Rapid Project Outsourcing</h6>
+                            <p class="mega-card-desc">Deploy production software &amp; AI workflows built by vetted engineers without agency markup.</p>
+                          </div>
+                        </a>
+                        <a href="#contact" class="mega-feature-card">
+                          <div class="mega-icon-box">
+                            <i class="fas fa-file-contract"></i>
+                          </div>
+                          <div>
+                            <h6 class="mega-card-title">Integrated Legal &amp; NDA</h6>
+                            <p class="mega-card-desc">Automated contract generation, digital e-signatures &amp; milestone-backed sign-offs.</p>
                           </div>
                         </a>
                       </div>
@@ -449,11 +439,12 @@
                   <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <span class="small text-muted"><i class="fas fa-shield-alt text-success me-1"></i> End-to-End Escrow, NDA &amp; Quality Assurance</span>
                     <div class="d-flex gap-2">
-                      <a href="#login" class="btn btn-sm btn-outline-primary btn-login-trigger" data-type="Partner">
-                        <span>Partner Portal</span>
+                      <a href="#login" class="btn btn-sm btn-accent btn-login-trigger" data-type="Freelancer">
+                        <span>Freelancer Portal</span>
+                        <i class="fas fa-arrow-right fa-xs ms-1"></i>
                       </a>
-                      <a href="#bookingModal" class="btn btn-sm btn-accent btn-open-booking" data-plan="Post a Project Inquiry">
-                        <span>Post a Project</span>
+                      <a href="#bookingModal" class="btn btn-sm btn-accent btn-open-booking" data-plan="Hire AI Talent / Project Inquiry">
+                        <span>Hire AI Talent</span>
                         <i class="fas fa-arrow-right fa-xs ms-1"></i>
                       </a>
                     </div>
@@ -571,7 +562,7 @@
             <div class="audio-scrubber-fill" id="audioScrubberFill"></div>
           </div>
         </div>
-        <audio id="heroAudio" src="assets/audio/welcome_intro_en.mp3" preload="metadata"></audio>
+        <audio id="heroAudio" src="assets/audio/welcome_intro_en.mp3?v=2" preload="metadata"></audio>
       </div>
 
       <!-- Interactive 3-Card Bento Ecosystem Dashboard -->
@@ -1681,15 +1672,41 @@
     </div>
   </div>
 
-  <!-- 16. Floating WhatsApp Launcher -->
-  <a href="https://wa.me/919112662357" class="whatsapp-float-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-  </a>
+  <!-- 16. Modern Floating "Let's Connect" Multi-Channel Widget -->
+  <aside class="floating-connect-widget" id="floatingConnectWidget" aria-label="Quick Connect Options">
+    <div class="connect-pill-container">
+      <div class="connect-label-wrap">
+        <span class="connect-status-pulse" aria-hidden="true"></span>
+        <span class="connect-title">Let's Connect</span>
+      </div>
+      <div class="connect-divider" aria-hidden="true"></div>
+      <div class="connect-actions-wrap">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/919112662357" target="_blank" rel="noopener noreferrer" class="connect-action-btn connect-btn-wa" aria-label="Chat on WhatsApp" title="WhatsApp: +91 91126 62357">
+          <i class="fab fa-whatsapp"></i>
+          <span class="connect-tooltip">WhatsApp</span>
+        </a>
+        <!-- Direct Phone Call -->
+        <a href="tel:+919112662357" class="connect-action-btn connect-btn-phone" aria-label="Call Direct" title="Call Us: +91 91126 62357">
+          <i class="fas fa-phone-alt"></i>
+          <span class="connect-tooltip">Call Direct</span>
+        </a>
+        <!-- Direct Email -->
+        <a href="mailto:imjobreadyit@gmail.com" class="connect-action-btn connect-btn-mail" aria-label="Send Email" title="Email: imjobreadyit@gmail.com">
+          <i class="fas fa-envelope"></i>
+          <span class="connect-tooltip">Send Email</span>
+        </a>
+      </div>
+    </div>
+  </aside>
 
   <!-- 17. Mobile Bottom Sticky Dock -->
   <div class="mobile-bottom-dock">
-    <a href="https://wa.me/919112662357" class="btn btn-sm btn-accent flex-shrink-0" style="padding: 12px 18px;" aria-label="WhatsApp">
+    <a href="https://wa.me/919112662357" class="btn btn-sm btn-accent flex-shrink-0" style="padding: 12px 16px;" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
       <i class="fab fa-whatsapp fa-lg"></i>
+    </a>
+    <a href="tel:+919112662357" class="btn btn-sm btn-outline-primary flex-shrink-0" style="padding: 12px 16px; border-color: rgba(255,255,255,0.2);" aria-label="Call" title="Call Us">
+      <i class="fas fa-phone-alt"></i>
     </a>
     <button class="btn btn-primary w-100 btn-open-booking" data-plan="Mobile Quick Booking">
       <span>Book Free Counseling</span>
@@ -1701,7 +1718,7 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <!-- Application Controller -->
-  <script src="assets/js/app.js?v=4.1"></script>
+  <script src="assets/js/app.js?v=4.3"></script>
 
   <!-- AI Chatbot Embed -->
   <script src="https://dxrad.in:3006/chatbot/embed.js" data-client-id="11" defer></script>

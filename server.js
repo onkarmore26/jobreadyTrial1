@@ -17,6 +17,12 @@ const MIME_TYPES = {
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.mp3': 'audio/mpeg',
+  '.mp4': 'audio/mp4',
+  '.m4a': 'audio/mp4',
+  '.wav': 'audio/wav',
+  '.aac': 'audio/aac',
+  '.ogg': 'audio/ogg',
+  '.webm': 'audio/webm',
   '.ico': 'image/x-icon'
 };
 
@@ -135,7 +141,10 @@ const server = http.createServer(async (req, res) => {
   // Static File Serving
   let reqUrl = req.url.split('?')[0];
   let safePath = path.normalize(decodeURIComponent(reqUrl)).replace(/^(\.\.[\/\\])+/, '');
-  let filePath = path.join(__dirname, safePath === '/' ? 'index.html' : safePath);
+  if (safePath === '/' || safePath === '\\' || safePath === '.') {
+    safePath = 'index.html';
+  }
+  let filePath = path.join(__dirname, safePath);
 
   fs.stat(filePath, (err, stats) => {
     if (err) {
@@ -146,10 +155,38 @@ const server = http.createServer(async (req, res) => {
 
     if (stats.isDirectory()) {
       filePath = path.join(filePath, 'index.html');
+      try {
+        stats = fs.statSync(filePath);
+      } catch (_) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=UTF-8' });
+        res.end('404 Not Found');
+        return;
+      }
     }
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const totalSize = stats.size;
+
+    // Handle HTTP Range requests for smooth audio & video streaming
+    const range = req.headers.range;
+    if (range && (ext === '.mp3' || ext === '.mp4' || ext === '.m4a' || ext === '.wav' || ext === '.webm' || ext === '.ogg')) {
+      const parts = range.replace(/bytes=/, '').split('-');
+      const start = parseInt(parts[0], 10);
+      const end = parts[1] ? parseInt(parts[1], 10) : totalSize - 1;
+      const chunkSize = (end - start) + 1;
+      const fileStream = fs.createReadStream(filePath, { start, end });
+
+      res.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${totalSize}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': chunkSize,
+        'Content-Type': contentType,
+        'Cache-Control': 'no-cache'
+      });
+      fileStream.pipe(res);
+      return;
+    }
 
     fs.readFile(filePath, (readErr, content) => {
       if (readErr) {
@@ -159,6 +196,8 @@ const server = http.createServer(async (req, res) => {
       }
       res.writeHead(200, {
         'Content-Type': contentType,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': Buffer.byteLength(content),
         'Cache-Control': 'no-cache'
       });
       res.end(content);

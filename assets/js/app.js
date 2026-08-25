@@ -158,8 +158,8 @@ function initAudioPlayer() {
   if (!audio || !playBtn) return;
 
   const audioSources = {
-    en: 'assets/audio/welcome_intro_en.mp3',
-    hi: 'assets/audio/welcome_intro_hi.mp3'
+    en: 'assets/audio/welcome_intro_en.mp3?v=2',
+    hi: 'assets/audio/welcome_intro_hi.mp3?v=2'
   };
 
   const knownDurations = {

@@ -468,11 +468,11 @@ img {
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   transition: background-color 0.35s ease, padding 0.3s ease, box-shadow 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
-  padding: 16px 0;
+  padding: 22px 0;
 }
 
 .site-navbar.scrolled {
-  padding: 11px 0;
+  padding: 15px 0;
   background-color: rgba(7, 11, 20, 0.75);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
@@ -481,16 +481,21 @@ img {
 }
 
 .navbar-brand-logo {
-  height: 40px;
+  height: 48px;
   display: block;
+  transition: height 0.3s ease;
+}
+
+.site-navbar.scrolled .navbar-brand-logo {
+  height: 42px;
 }
 
 .nav-link-custom {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: rgba(255, 255, 255, 0.72) !important;
-  padding: 8px 16px !important;
+  padding: 9px 18px !important;
   border-radius: var(--radius-pill);
   transition: var(--transition-fast);
   border: 1px solid transparent;
@@ -1001,7 +1006,7 @@ img {
    ========================================================================== */
 .hero-section {
   position: relative;
-  padding: 100px 0 90px;
+  padding: 55px 0 90px;
   overflow: hidden;
   z-index: 1;
   text-align: center;
@@ -2131,29 +2136,205 @@ img {
 }
 
 /* ==========================================================================
-   Floating Actions & Mobile Sticky CTA
+   Modern Floating "Let's Connect" Multi-Channel Widget
    ========================================================================== */
-.whatsapp-float-btn {
+.floating-connect-widget {
   position: fixed;
-  bottom: 30px;
+  bottom: 28px;
   right: 28px;
-  width: 56px;
-  height: 56px;
+  z-index: 990;
+  animation: floatWidgetIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes floatWidgetIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.connect-pill-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(11, 17, 32, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius-pill);
-  background-color: #25d366;
+  padding: 7px 9px 7px 16px;
+  box-shadow: 0 14px 35px -5px rgba(0, 0, 0, 0.55), 
+              0 0 20px -3px rgba(48, 73, 116, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.connect-pill-container:hover {
+  border-color: rgba(240, 87, 54, 0.35);
+  box-shadow: 0 18px 45px -5px rgba(0, 0, 0, 0.65), 
+              0 0 30px -2px rgba(240, 87, 54, 0.25),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.connect-label-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.connect-status-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  position: relative;
+  display: inline-block;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.connect-status-pulse::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 50%;
+  border: 1.5px solid #10b981;
+  animation: pulseConnectRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes pulseConnectRing {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  70% { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.connect-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
   color: #ffffff;
+  white-space: nowrap;
+}
+
+.connect-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.connect-actions-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.connect-action-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
-  z-index: 990;
-  transition: var(--transition-fast);
+  font-size: 0.95rem;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.88);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.whatsapp-float-btn:hover {
-  transform: scale(1.1);
+.connect-action-btn:hover {
+  transform: translateY(-2px) scale(1.08);
+}
+
+/* WhatsApp Specific */
+.connect-btn-wa:hover {
+  background: #25d366;
+  border-color: #25d366;
   color: #ffffff;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.45);
+}
+
+/* Phone Specific */
+.connect-btn-phone:hover {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.45);
+}
+
+/* Email Specific */
+.connect-btn-mail:hover {
+  background: #f05736;
+  border-color: #f05736;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(240, 87, 54, 0.45);
+}
+
+/* Tooltip on hover */
+.connect-action-btn .connect-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: rgba(11, 17, 32, 0.95);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.18s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.connect-action-btn:hover .connect-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Light Mode Support */
+[data-theme="light"] .connect-pill-container {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(48, 73, 116, 0.14);
+  box-shadow: 0 12px 30px -5px rgba(48, 73, 116, 0.18), 
+              0 0 15px -2px rgba(48, 73, 116, 0.08);
+}
+
+[data-theme="light"] .connect-title {
+  color: #0f172a;
+}
+
+[data-theme="light"] .connect-divider {
+  background: rgba(48, 73, 116, 0.15);
+}
+
+[data-theme="light"] .connect-action-btn {
+  background: rgba(48, 73, 116, 0.06);
+  border-color: rgba(48, 73, 116, 0.12);
+  color: #334155;
+}
+
+[data-theme="light"] .connect-action-btn .connect-tooltip {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .mobile-bottom-dock {
@@ -2174,15 +2355,34 @@ img {
   .mobile-bottom-dock {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
 
-  .whatsapp-float-btn {
-    bottom: 80px;
-    right: 20px;
-    width: 48px;
-    height: 48px;
-    font-size: 24px;
+  .floating-connect-widget {
+    bottom: 76px;
+    right: 16px;
+  }
+
+  .connect-pill-container {
+    padding: 6px 8px 6px 12px;
+    gap: 8px;
+  }
+
+  .connect-title {
+    font-size: 0.8125rem;
+  }
+
+  .connect-action-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-connect-widget {
+    bottom: 74px;
+    right: 12px;
   }
 }
 
