@@ -982,168 +982,165 @@
     </div>
   </section>
 
-  <!-- 6. Interactive 3-Phase Journey Roadmap -->
-  <section id="program" class="section-padding bg-subtle-section">
-    <div class="container">
-      <div class="text-center section-header">
-        <span class="badge-pill badge-pill-accent">
-          <i class="fas fa-route"></i> The Transformation Framework
-        </span>
-        <h2 class="section-title">How JobReady Works</h2>
-        <p class="section-subtitle">A proven 3-phase progression to take you from uncertain student to confident industry professional.</p>
-      </div>
+  <!-- 6. Interactive 3-Phase Journey Roadmap (Parallax Step-Locked Screen) -->
+  <section id="program" class="roadmap-parallax-track">
+    <div class="roadmap-sticky-viewport">
+      <div class="container roadmap-centered-container">
+        <!-- Roadmap Tab Triggers -->
+        <div class="roadmap-tabs-container">
+          <button class="roadmap-tab-btn active" data-phase="1">
+            <span class="badge bg-transparent border border-secondary text-white rounded-pill px-2 py-1">Phase 1</span>
+            <span>Career Counseling (25 Days)</span>
+          </button>
+          <button class="roadmap-tab-btn" data-phase="2">
+            <span class="badge bg-transparent border border-secondary text-white rounded-pill px-2 py-1">Phase 2</span>
+            <span>Practical &amp; AI Training (60 Days)</span>
+          </button>
+          <button class="roadmap-tab-btn" data-phase="3">
+            <span class="badge bg-transparent border border-secondary text-white rounded-pill px-2 py-1">Phase 3</span>
+            <span>Live Projects &amp; Launch (Month 3–12)</span>
+          </button>
+        </div>
 
-      <!-- Roadmap Tab Triggers -->
-      <div class="roadmap-tabs-container">
-        <button class="roadmap-tab-btn active" data-phase="1">
-          <span class="badge bg-transparent border border-secondary text-white rounded-pill px-2 py-1">Phase 1</span>
-          <span>Career Counseling (25 Days)</span>
-        </button>
-        <button class="roadmap-tab-btn" data-phase="2">
-          <span class="badge bg-transparent border border-secondary text-white rounded-pill px-2 py-1">Phase 2</span>
-          <span>Practical &amp; AI Training (60 Days)</span>
-        </button>
-        <button class="roadmap-tab-btn" data-phase="3">
-          <span class="badge bg-transparent border border-secondary text-white rounded-pill px-2 py-1">Phase 3</span>
-          <span>Live Projects &amp; Launch (Month 3–12)</span>
-        </button>
-      </div>
+        <!-- Roadmap Panels Stage -->
+        <div class="roadmap-panels-stage">
+          <!-- Phase 1 Content -->
+          <div class="phase-content-panel active" id="phase-1">
+            <div class="roadmap-main-card">
+              <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                  <span class="badge-pill badge-pill-accent mb-2">Duration: 25 Days</span>
+                  <h3 class="fw-bold text-white mb-3">Phase 1: Deep Counseling, Alignment &amp; Habit Reset</h3>
+                  <p class="text-muted mb-4">
+                    Before learning any tool, you must know where you are heading. We run comprehensive psychometric evaluations and 1-on-1 discovery sessions to define your North Star.
+                  </p>
 
-      <!-- Phase 1 Content -->
-      <div class="phase-content-panel active" id="phase-1">
-        <div class="roadmap-main-card">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-7">
-              <span class="badge-pill badge-pill-accent mb-2">Duration: 25 Days</span>
-              <h3 class="fw-bold text-white mb-3">Phase 1: Deep Counseling, Alignment &amp; Habit Reset</h3>
-              <p class="text-muted mb-4">
-                Before learning any tool, you must know where you are heading. We run comprehensive psychometric evaluations and 1-on-1 discovery sessions to define your North Star.
-              </p>
+                  <ul class="roadmap-curriculum-list">
+                    <li>
+                      <i class="fas fa-check-circle"></i>
+                      <div><strong>Personalized Career Diagnostic:</strong> Identify your natural strengths, work personality, and market sweet spot.</div>
+                    </li>
+                    <li>
+                      <i class="fas fa-check-circle"></i>
+                      <div><strong>Habit Engine &amp; Daily Accountability:</strong> Overcome procrastination with time-management frameworks.</div>
+                    </li>
+                    <li>
+                      <i class="fas fa-check-circle"></i>
+                      <div><strong>Communication &amp; Presence:</strong> Learn executive speaking, elevator pitches, and professional writing.</div>
+                    </li>
+                  </ul>
 
-              <ul class="roadmap-curriculum-list">
-                <li>
-                  <i class="fas fa-check-circle"></i>
-                  <div><strong>Personalized Career Diagnostic:</strong> Identify your natural strengths, work personality, and market sweet spot.</div>
-                </li>
-                <li>
-                  <i class="fas fa-check-circle"></i>
-                  <div><strong>Habit Engine &amp; Daily Accountability:</strong> Overcome procrastination with time-management frameworks.</div>
-                </li>
-                <li>
-                  <i class="fas fa-check-circle"></i>
-                  <div><strong>Communication &amp; Presence:</strong> Learn executive speaking, elevator pitches, and professional writing.</div>
-                </li>
-              </ul>
-
-              <div class="mt-4">
-                <div class="small fw-bold text-uppercase text-muted mb-2">Tools &amp; Frameworks Covered:</div>
-                <span class="tool-tag">Psychometric Analysis</span>
-                <span class="tool-tag">Notion Goal Tracker</span>
-                <span class="tool-tag">Mindset Mapping</span>
-                <span class="tool-tag">Voice &amp; Pitch Coaching</span>
-              </div>
-            </div>
-            <div class="col-lg-5 text-center">
-              <div class="roadmap-goal-box p-4 rounded-4">
-                <div class="display-6 fw-bold text-white mb-2">Phase 1 Goal</div>
-                <p class="text-muted small mb-4">Crystal-clear career roadmap + disciplined daily habits ready for execution.</p>
-                <button class="btn btn-accent w-100 btn-open-booking" data-plan="Phase 1 Career Counseling">
-                  Book Phase 1 Discovery
-                </button>
+                  <div class="mt-4">
+                    <div class="small fw-bold text-uppercase text-muted mb-2">Tools &amp; Frameworks Covered:</div>
+                    <span class="tool-tag">Psychometric Analysis</span>
+                    <span class="tool-tag">Notion Goal Tracker</span>
+                    <span class="tool-tag">Mindset Mapping</span>
+                    <span class="tool-tag">Voice &amp; Pitch Coaching</span>
+                  </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                  <div class="roadmap-goal-box p-4 rounded-4">
+                    <div class="display-6 fw-bold text-white mb-2">Phase 1 Goal</div>
+                    <p class="text-muted small mb-4">Crystal-clear career roadmap + disciplined daily habits ready for execution.</p>
+                    <button class="btn btn-accent w-100 btn-open-booking" data-plan="Phase 1 Career Counseling">
+                      Book Phase 1 Discovery
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Phase 2 Content -->
-      <div class="phase-content-panel" id="phase-2">
-        <div class="roadmap-main-card" style="border-left-color: var(--accent);">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-7">
-              <span class="badge-pill badge-pill-coral mb-2">Duration: 60 Days</span>
-              <h3 class="fw-bold text-white mb-3">Phase 2: Practical Skills &amp; AI Workflow Mastery</h3>
-              <p class="text-muted mb-4">
-                Learn what the job market actually demands today. Master modern AI acceleration tools and real workflow execution instead of outdated textbook theory.
-              </p>
+          <!-- Phase 2 Content -->
+          <div class="phase-content-panel" id="phase-2">
+            <div class="roadmap-main-card" style="border-left-color: var(--accent);">
+              <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                  <span class="badge-pill badge-pill-coral mb-2">Duration: 60 Days</span>
+                  <h3 class="fw-bold text-white mb-3">Phase 2: Practical Skills &amp; AI Workflow Mastery</h3>
+                  <p class="text-muted mb-4">
+                    Learn what the job market actually demands today. Master modern AI acceleration tools and real workflow execution instead of outdated textbook theory.
+                  </p>
 
-              <ul class="roadmap-curriculum-list">
-                <li>
-                  <i class="fas fa-check-circle" style="color: var(--coral);"></i>
-                  <div><strong>AI-Powered Productivity:</strong> ChatGPT, Claude, Cursor, and prompt engineering to work 5x faster.</div>
-                </li>
-                <li>
-                  <i class="fas fa-check-circle" style="color: var(--coral);"></i>
-                  <div><strong>Market Domain Specialization:</strong> Tech, Digital Ops, UI/UX, Sales, or Modern Freelancing tracks.</div>
-                </li>
-                <li>
-                  <i class="fas fa-check-circle" style="color: var(--coral);"></i>
-                  <div><strong>LinkedIn &amp; Portfolio Optimization:</strong> Build an inbound personal brand that attracts recruiters and clients.</div>
-                </li>
-              </ul>
+                  <ul class="roadmap-curriculum-list">
+                    <li>
+                      <i class="fas fa-check-circle" style="color: var(--coral);"></i>
+                      <div><strong>AI-Powered Productivity:</strong> ChatGPT, Claude, Cursor, and prompt engineering to work 5x faster.</div>
+                    </li>
+                    <li>
+                      <i class="fas fa-check-circle" style="color: var(--coral);"></i>
+                      <div><strong>Market Domain Specialization:</strong> Tech, Digital Ops, UI/UX, Sales, or Modern Freelancing tracks.</div>
+                    </li>
+                    <li>
+                      <i class="fas fa-check-circle" style="color: var(--coral);"></i>
+                      <div><strong>LinkedIn &amp; Portfolio Optimization:</strong> Build an inbound personal brand that attracts recruiters and clients.</div>
+                    </li>
+                  </ul>
 
-              <div class="mt-4">
-                <div class="small fw-bold text-uppercase text-muted mb-2">Tools &amp; Skills Covered:</div>
-                <span class="tool-tag">ChatGPT &amp; Claude AI</span>
-                <span class="tool-tag">Figma &amp; Canva</span>
-                <span class="tool-tag">Modern CRM / Automation</span>
-                <span class="tool-tag">GitHub / Code Essentials</span>
-              </div>
-            </div>
-            <div class="col-lg-5 text-center">
-              <div class="roadmap-goal-box p-4 rounded-4">
-                <div class="display-6 fw-bold text-white mb-2" style="color: #ff7455;">Phase 2 Goal</div>
-                <p class="text-muted small mb-4">Tangible proof of work, verified project portfolio, and AI-ready skillset.</p>
-                <button class="btn btn-accent w-100 btn-open-booking" data-plan="Phase 2 Practical Training">
-                  Explore Phase 2 Curriculum
-                </button>
+                  <div class="mt-4">
+                    <div class="small fw-bold text-uppercase text-muted mb-2">Tools &amp; Skills Covered:</div>
+                    <span class="tool-tag">ChatGPT &amp; Claude AI</span>
+                    <span class="tool-tag">Figma &amp; Canva</span>
+                    <span class="tool-tag">Modern CRM / Automation</span>
+                    <span class="tool-tag">GitHub / Code Essentials</span>
+                  </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                  <div class="roadmap-goal-box p-4 rounded-4">
+                    <div class="display-6 fw-bold text-white mb-2" style="color: #ff7455;">Phase 2 Goal</div>
+                    <p class="text-muted small mb-4">Tangible proof of work, verified project portfolio, and AI-ready skillset.</p>
+                    <button class="btn btn-accent w-100 btn-open-booking" data-plan="Phase 2 Practical Training">
+                      Explore Phase 2 Curriculum
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Phase 3 Content -->
-      <div class="phase-content-panel" id="phase-3">
-        <div class="roadmap-main-card" style="border-left-color: var(--accent);">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-7">
-              <span class="badge-pill badge-pill-accent mb-2">Duration: Month 3 to 12</span>
-              <h3 class="fw-bold text-white mb-3">Phase 3: Live Projects, Freelance Gigs &amp; Startup Incubation</h3>
-              <p class="text-muted mb-4">
-                You don't just graduate—you enter the real market. Work on active company projects, paid freelance gigs, or launch your startup with mentor backing.
-              </p>
+          <!-- Phase 3 Content -->
+          <div class="phase-content-panel" id="phase-3">
+            <div class="roadmap-main-card" style="border-left-color: var(--accent);">
+              <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                  <span class="badge-pill badge-pill-accent mb-2">Duration: Month 3 to 12</span>
+                  <h3 class="fw-bold text-white mb-3">Phase 3: Live Projects, Freelance Gigs &amp; Startup Incubation</h3>
+                  <p class="text-muted mb-4">
+                    You don't just graduate—you enter the real market. Work on active company projects, paid freelance gigs, or launch your startup with mentor backing.
+                  </p>
 
-              <ul class="roadmap-curriculum-list">
-                <li>
-                  <i class="fas fa-check-circle"></i>
-                  <div><strong>Live Client Projects:</strong> Execute real briefs with corporate partners and high-growth startups.</div>
-                </li>
-                <li>
-                  <i class="fas fa-check-circle"></i>
-                  <div><strong>Paid Freelance Pipeline:</strong> High-ticket client negotiation, contracts, and delivery systems.</div>
-                </li>
-                <li>
-                  <i class="fas fa-check-circle"></i>
-                  <div><strong>Placement &amp; Startup Support:</strong> Interview prep, mock boards, and direct intro to hiring partners.</div>
-                </li>
-              </ul>
+                  <ul class="roadmap-curriculum-list">
+                    <li>
+                      <i class="fas fa-check-circle"></i>
+                      <div><strong>Live Client Projects:</strong> Execute real briefs with corporate partners and high-growth startups.</div>
+                    </li>
+                    <li>
+                      <i class="fas fa-check-circle"></i>
+                      <div><strong>Paid Freelance Pipeline:</strong> High-ticket client negotiation, contracts, and delivery systems.</div>
+                    </li>
+                    <li>
+                      <i class="fas fa-check-circle"></i>
+                      <div><strong>Placement &amp; Startup Support:</strong> Interview prep, mock boards, and direct intro to hiring partners.</div>
+                    </li>
+                  </ul>
 
-              <div class="mt-4">
-                <div class="small fw-bold text-uppercase text-muted mb-2">Outcomes &amp; Deliverables:</div>
-                <span class="tool-tag">Paid Gigs / Stipends</span>
-                <span class="tool-tag">Corporate Recommendations</span>
-                <span class="tool-tag">Incubator Access</span>
-                <span class="tool-tag">Founder &amp; Recruiter Mixers</span>
-              </div>
-            </div>
-            <div class="col-lg-5 text-center">
-              <div class="roadmap-goal-box p-4 rounded-4">
-                <div class="display-6 fw-bold text-white mb-2">Phase 3 Goal</div>
-                <p class="text-muted small mb-4">Full-time job offer, consistent freelance revenue, or viable startup MVP launched.</p>
-                <button class="btn btn-accent w-100 btn-open-booking" data-plan="Phase 3 Live Project Track">
-                  Apply for Live Projects
-                </button>
+                  <div class="mt-4">
+                    <div class="small fw-bold text-uppercase text-muted mb-2">Outcomes &amp; Deliverables:</div>
+                    <span class="tool-tag">Paid Gigs / Stipends</span>
+                    <span class="tool-tag">Corporate Recommendations</span>
+                    <span class="tool-tag">Incubator Access</span>
+                    <span class="tool-tag">Founder &amp; Recruiter Mixers</span>
+                  </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                  <div class="roadmap-goal-box p-4 rounded-4">
+                    <div class="display-6 fw-bold text-white mb-2">Phase 3 Goal</div>
+                    <p class="text-muted small mb-4">Full-time job offer, consistent freelance revenue, or viable startup MVP launched.</p>
+                    <button class="btn btn-accent w-100 btn-open-booking" data-plan="Phase 3 Live Project Track">
+                      Apply for Live Projects
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -2208,14 +2205,21 @@
           <div class="ai-hub-layout">
             <!-- Left Sidebar Navigation -->
             <aside class="ai-hub-sidebar">
-              <div class="small fw-bold text-uppercase text-muted px-2 mb-2" style="font-size: 0.70rem; letter-spacing: 0.05em;">
-                Navigation
-              </div>
-              <nav class="ai-sidebar-nav" id="aiSidebarNav">
-                <button type="button" class="ai-nav-item active" data-target="welcome">
-                  <i class="fas fa-sparkles text-accent"></i>
+              <!-- Dedicated Ask AI / Home Box Action -->
+              <div class="ai-home-action-wrap">
+                <button type="button" class="ai-nav-item ai-nav-home-btn active" data-target="welcome">
+                  <i class="fas fa-sparkles"></i>
                   <span>Ask AI / Home</span>
+                  <span class="ai-home-badge ms-auto">AI Search</span>
                 </button>
+              </div>
+
+              <!-- Topic Navigation Header -->
+              <div class="ai-nav-section-title">
+                Explore Topics
+              </div>
+
+              <nav class="ai-sidebar-nav" id="aiSidebarNav">
                 <button type="button" class="ai-nav-item" data-target="overview">
                   <i class="fas fa-bolt text-warning"></i>
                   <span>30s Quick Overview</span>
@@ -2296,7 +2300,7 @@
                 <div class="ai-tab-pane" id="pane-overview">
                   <div class="d-flex justify-content-between align-items-start mb-3">
                     <div>
-                      <span class="badge bg-warning text-dark fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                      <span class="ai-pane-badge accent">
                         ⚡ Instant Briefing
                       </span>
                       <h4 class="fw-bold mb-1">What is JobReady?</h4>
@@ -2347,7 +2351,7 @@
 
                 <!-- Tab 2: 3-Phase Transformation -->
                 <div class="ai-tab-pane" id="pane-phases">
-                  <span class="badge bg-primary text-white fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                  <span class="ai-pane-badge blue">
                     🧭 The Transformation Framework
                   </span>
                   <h4 class="fw-bold text-white mb-3">How JobReady Works (3 Phases)</h4>
@@ -2389,7 +2393,7 @@
 
                 <!-- Tab 3: Live Projects & Gigs -->
                 <div class="ai-tab-pane" id="pane-gigs">
-                  <span class="badge bg-success text-white fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                  <span class="ai-pane-badge green">
                     💼 Real Market Execution
                   </span>
                   <h4 class="fw-bold text-white mb-3">Live Projects, Freelance Gigs &amp; Incubation</h4>
@@ -2425,7 +2429,7 @@
 
                 <!-- Tab 4: Eligibility & Pricing -->
                 <div class="ai-tab-pane" id="pane-eligibility">
-                  <span class="badge bg-info text-dark fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                  <span class="ai-pane-badge cyan">
                     🎓 Open Enrollment
                   </span>
                   <h4 class="fw-bold text-white mb-3">Who is JobReady Built For?</h4>
@@ -2472,7 +2476,7 @@
 
                 <!-- Tab 5: Top FAQs & Answers -->
                 <div class="ai-tab-pane" id="pane-faqs">
-                  <span class="badge bg-warning text-dark fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                  <span class="ai-pane-badge warning">
                     ❓ Frequently Asked Questions
                   </span>
                   <h4 class="fw-bold text-white mb-3">Top Questions &amp; Direct Answers</h4>
@@ -2504,7 +2508,7 @@
 
                 <!-- Tab 6: Mentorship & Support -->
                 <div class="ai-tab-pane" id="pane-mentorship">
-                  <span class="badge bg-danger text-white fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                  <span class="ai-pane-badge accent">
                     🤝 Lifelong Community
                   </span>
                   <h4 class="fw-bold text-white mb-3">Mentorship &amp; Peer Accountability</h4>
@@ -2536,7 +2540,7 @@
                 <div class="ai-tab-pane" id="pane-ats">
                   <div class="d-flex justify-content-between align-items-start mb-3">
                     <div>
-                      <span class="badge bg-warning text-dark fw-bold mb-2 px-2 py-1 rounded-pill" style="font-size: 0.72rem;">
+                      <span class="ai-pane-badge warning">
                         🎯 Instant AI Diagnostic
                       </span>
                       <h4 class="fw-bold mb-1">ATS Resume Score &amp; Keyword Scanner</h4>
@@ -2726,6 +2730,23 @@
                   </div>
                 </div>
               </main>
+
+              <!-- Dedicated Right-Side Bottom "Ask AI" Action Dock -->
+              <div class="ai-hub-bottom-prompt-dock d-none" id="aiHubBottomDock">
+                <!-- Search Bar -->
+                <div class="chatgpt-input-container ai-dock-input-container">
+                  <i class="fas fa-wand-magic-sparkles text-accent"></i>
+                  <input type="text" class="chatGptSearchInput" placeholder="Ask AI anything about JobReady, gigs, roadmap, resume..." autocomplete="off">
+                  <button type="button" class="chatGptSendBtn chatgpt-send-circle" title="Ask AI">
+                    <i class="fas fa-arrow-up"></i>
+                  </button>
+                </div>
+
+                <!-- Minimalist Fine Ambient AI Shimmer Line -->
+                <div class="ai-dock-ambient-footer" aria-hidden="true">
+                  <div class="ai-ambient-shimmer-bar"></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

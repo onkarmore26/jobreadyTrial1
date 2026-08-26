@@ -372,19 +372,27 @@ function initAudioPlayer() {
 }
 
 /* ==========================================================================
-   3. Interactive 3-Phase Roadmap (100% Static Clean Interactive Tabs)
+   3. Interactive 3-Phase Roadmap (Parallax Step-Locked Scroll & Tabs)
    ========================================================================== */
 function initRoadmapTabs() {
+  const section = document.getElementById('program');
   const tabBtns = document.querySelectorAll('.roadmap-tab-btn');
   const panels = document.querySelectorAll('.phase-content-panel');
   const phaseSwitchTriggers = document.querySelectorAll('[data-switch-phase]');
 
-  if (!tabBtns.length || !panels.length) return;
+  if (!section || !tabBtns.length || !panels.length) return;
 
-  function activatePhase(targetPhase) {
+  let currentPhase = '1';
+  let isProgrammatic = false;
+  let scrollTimeout = null;
+
+  function activatePhase(targetPhase, triggerGlow = false) {
+    if (currentPhase === String(targetPhase) && !triggerGlow) return;
+    currentPhase = String(targetPhase);
+
     // Update Tab Buttons
     tabBtns.forEach((btn) => {
-      if (btn.getAttribute('data-phase') === targetPhase) {
+      if (btn.getAttribute('data-phase') === currentPhase) {
         btn.classList.add('active');
       } else {
         btn.classList.remove('active');
@@ -393,10 +401,10 @@ function initRoadmapTabs() {
 
     // Update Content Panels
     panels.forEach((panel) => {
-      if (panel.getAttribute('id') === `phase-${targetPhase}`) {
+      if (panel.getAttribute('id') === `phase-${currentPhase}`) {
         panel.classList.add('active');
         const mainCard = panel.querySelector('.roadmap-main-card');
-        if (mainCard) {
+        if (mainCard && triggerGlow) {
           mainCard.classList.remove('roadmap-highlight-glow');
           void mainCard.offsetWidth; // Reflow
           mainCard.classList.add('roadmap-highlight-glow');
@@ -407,11 +415,100 @@ function initRoadmapTabs() {
     });
   }
 
+  function onScroll() {
+    if (isProgrammatic) return;
+    if (window.innerWidth < 992) return; // Desktop/Laptop parallax mode
+
+    const stickyViewport = section.querySelector('.roadmap-sticky-viewport');
+    if (!stickyViewport) return;
+
+    const navOffset = 76;
+    const sectionRect = section.getBoundingClientRect();
+    const stickyDistance = section.offsetHeight - stickyViewport.offsetHeight;
+
+    if (stickyDistance <= 0) return;
+
+    // Scrolled distance since the top of section reached the navbar offset
+    const scrolledPastPin = navOffset - sectionRect.top;
+
+    if (scrolledPastPin <= 0) {
+      // Above or approaching: STAY on Phase 1
+      activatePhase('1', false);
+      return;
+    }
+
+    const progress = scrolledPastPin / stickyDistance;
+
+    // Generous ~800px dwell time per phase
+    if (progress < 0.33) {
+      // Phase 1 (0% to 33% of pinned scroll)
+      activatePhase('1', false);
+    } else if (progress >= 0.33 && progress < 0.67) {
+      // Phase 2 (33% to 67% of pinned scroll)
+      activatePhase('2', false);
+    } else {
+      // Phase 3 (67% to 100% of pinned scroll)
+      activatePhase('3', false);
+    }
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        onScroll();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // Initial check on load
+  onScroll();
+
+  // Helper to scroll smoothly to a specific phase on click
+  function scrollToPhase(targetPhase) {
+    activatePhase(targetPhase, true);
+
+    if (window.innerWidth >= 992) {
+      isProgrammatic = true;
+      clearTimeout(scrollTimeout);
+
+      const stickyViewport = section.querySelector('.roadmap-sticky-viewport');
+      const navOffset = 76;
+      const stickyDistance = section.offsetHeight - (stickyViewport ? stickyViewport.offsetHeight : 0);
+
+      const baseTop = section.offsetTop - navOffset;
+      let targetScrollY = baseTop + 10;
+      if (targetPhase === '2') {
+        targetScrollY = baseTop + (stickyDistance * 0.5);
+      } else if (targetPhase === '3') {
+        targetScrollY = baseTop + (stickyDistance * 0.85);
+      }
+
+      window.scrollTo({
+        top: Math.max(0, targetScrollY),
+        behavior: 'smooth'
+      });
+
+      scrollTimeout = setTimeout(() => {
+        isProgrammatic = false;
+      }, 750);
+    } else {
+      const topOffset = section.offsetTop - 75;
+      window.scrollTo({
+        top: topOffset,
+        behavior: 'smooth'
+      });
+    }
+  }
+
   // Tab Click Handlers
   tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
       const targetPhase = btn.getAttribute('data-phase');
-      activatePhase(targetPhase);
+      scrollToPhase(targetPhase);
     });
   });
 
@@ -420,16 +517,7 @@ function initRoadmapTabs() {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
       const targetPhase = trigger.getAttribute('data-switch-phase') || '1';
-      activatePhase(targetPhase);
-
-      const roadmapSection = document.getElementById('program');
-      if (roadmapSection) {
-        const topOffset = roadmapSection.offsetTop - 75;
-        window.scrollTo({
-          top: topOffset,
-          behavior: 'smooth'
-        });
-      }
+      scrollToPhase(targetPhase);
     });
   });
 }
@@ -796,6 +884,7 @@ function initAiKnowledgeHub() {
   const navItems = document.querySelectorAll('.ai-nav-item');
   const tabPanes = document.querySelectorAll('.ai-tab-pane');
   const canvasEl = document.getElementById('aiHubCanvas');
+  const bottomDockEl = document.getElementById('aiHubBottomDock');
 
   const queryTitleEl = document.getElementById('aiResponseQueryTitle');
   const queryTextEl = document.getElementById('aiResponseText');
@@ -819,6 +908,16 @@ function initAiKnowledgeHub() {
         pane.classList.remove('active');
       }
     });
+
+    // Control visibility of the right-side bottom Ask AI prompt dock:
+    // Hidden on welcome & active chat-response; visible on all content tabs (overview, phases, gigs, ats, etc.)
+    if (bottomDockEl) {
+      if (targetId === 'welcome' || targetId === 'chat-response') {
+        bottomDockEl.classList.add('d-none');
+      } else {
+        bottomDockEl.classList.remove('d-none');
+      }
+    }
 
     if (canvasEl) canvasEl.scrollTop = 0;
   }
@@ -941,6 +1040,10 @@ function initAiKnowledgeHub() {
     // Switch to ChatGPT Response Pane immediately
     navItems.forEach((btn) => btn.classList.remove('active'));
     tabPanes.forEach((pane) => pane.classList.remove('active'));
+
+    if (bottomDockEl) {
+      bottomDockEl.classList.add('d-none');
+    }
 
     const responsePane = document.getElementById('pane-chat-response');
     if (responsePane) {
