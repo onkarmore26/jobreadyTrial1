@@ -419,7 +419,7 @@ function initRoadmapTabs() {
   phaseSwitchTriggers.forEach((trigger) => {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
-      const targetPhase = trigger.getAttribute('data-switch-phase');
+      const targetPhase = trigger.getAttribute('data-switch-phase') || '1';
       activatePhase(targetPhase);
 
       const roadmapSection = document.getElementById('program');
