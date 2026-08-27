@@ -2197,7 +2197,14 @@
               <p class="small text-muted mb-0">Ask questions or explore the 3-phase framework &amp; placement models</p>
             </div>
           </div>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="d-flex align-items-center gap-2">
+            <!-- Master Two-Way Voice Power Switch -->
+            <button type="button" class="btn-voice-reply-toggle active" id="btnToggleVoiceReply" title="Master Voice Switch (Enable / Disable all AI Voice Audio)">
+              <i class="fas fa-volume-high"></i>
+              <span class="d-none d-sm-inline">Voice:</span> <span class="voice-status-text">ON</span>
+            </button>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
         </div>
 
         <!-- Window Main Body: Sidebar + Main Canvas -->
@@ -2280,6 +2287,9 @@
                       <div class="chatgpt-input-container">
                         <i class="fas fa-wand-magic-sparkles text-accent"></i>
                         <input type="text" class="chatGptSearchInput" placeholder="Ask anything about JobReady..." autocomplete="off">
+                        <button type="button" class="chatGptMicBtn chatgpt-mic-circle" title="Speak question (Browser Mic)" aria-label="Voice input">
+                          <i class="fas fa-microphone"></i>
+                        </button>
                         <button type="button" class="chatGptSendBtn chatgpt-send-circle" title="Ask AI">
                           <i class="fas fa-arrow-up"></i>
                         </button>
@@ -2723,6 +2733,9 @@
                     <div class="chatgpt-input-container">
                       <i class="fas fa-wand-magic-sparkles text-accent"></i>
                       <input type="text" class="chatGptSearchInput" placeholder="Ask a follow-up question..." autocomplete="off">
+                      <button type="button" class="chatGptMicBtn chatgpt-mic-circle" title="Speak follow-up (Browser Mic)" aria-label="Voice input">
+                        <i class="fas fa-microphone"></i>
+                      </button>
                       <button type="button" class="chatGptSendBtn chatgpt-send-circle" title="Send message">
                         <i class="fas fa-arrow-up"></i>
                       </button>
@@ -2737,6 +2750,9 @@
                 <div class="chatgpt-input-container ai-dock-input-container">
                   <i class="fas fa-wand-magic-sparkles text-accent"></i>
                   <input type="text" class="chatGptSearchInput" placeholder="Ask AI anything about JobReady, gigs, roadmap, resume..." autocomplete="off">
+                  <button type="button" class="chatGptMicBtn chatgpt-mic-circle" title="Speak question (Browser Mic)" aria-label="Voice input">
+                    <i class="fas fa-microphone"></i>
+                  </button>
                   <button type="button" class="chatGptSendBtn chatgpt-send-circle" title="Ask AI">
                     <i class="fas fa-arrow-up"></i>
                   </button>

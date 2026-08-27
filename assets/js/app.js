@@ -1033,7 +1033,7 @@ function initAiKnowledgeHub() {
     }
   }
 
-  async function handleAiQuery(query) {
+  async function handleAiQuery(query, isVoice = false) {
     const cleanQuery = query.trim();
     if (!cleanQuery || !chatThreadEl) return;
 
@@ -1072,9 +1072,15 @@ function initAiKnowledgeHub() {
         </div>
         <div class="chatgpt-ai-bubble">
           <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded-pill" style="font-size: 0.70rem;">
-              ⚡ JobReady AI
-            </span>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-warning text-dark fw-bold px-2 py-1 rounded-pill" style="font-size: 0.70rem;">
+                ⚡ JobReady AI
+              </span>
+              <button type="button" class="btn-msg-speak" data-target-msg="${aiMsgId}" title="Listen to AI voice reply" aria-label="Listen to answer">
+                <i class="fas fa-volume-high"></i>
+                <span class="small" style="font-size:0.68rem;">Listen</span>
+              </button>
+            </div>
             <span class="small text-muted">${timeStr}</span>
           </div>
           <div class="chatgpt-ai-body">
@@ -1155,18 +1161,283 @@ function initAiKnowledgeHub() {
           </div>
         `;
       }
+
+      // Attach Speaker button click handler for on-demand playback / stop toggle
+      const msgSpeakBtn = targetAiMsg.querySelector('.btn-msg-speak');
+      if (msgSpeakBtn) {
+        // If master voice is currently OFF, mark it visually muted
+        if (!masterVoiceEnabled) {
+          msgSpeakBtn.classList.add('voice-muted');
+        }
+
+        msgSpeakBtn.addEventListener('click', () => {
+          // If master voice is OFF, do not play any audio
+          if (!masterVoiceEnabled) {
+            return;
+          }
+          if (window.speechSynthesis && window.speechSynthesis.speaking && currentSpeakingBtn === msgSpeakBtn) {
+            stopSpeaking();
+          } else {
+            speakText(finalAnswerHtml, msgSpeakBtn);
+          }
+        });
+      }
+
+      // Automatically speak the answer ONLY when Master Voice is ON AND the question was asked via voice (Mic)
+      if (isVoice && masterVoiceEnabled) {
+        setTimeout(() => {
+          speakText(finalAnswerHtml, msgSpeakBtn);
+        }, 200);
+      }
     }
     scrollToBottom();
   }
 
-  // Handle all prompt inputs and send buttons across panes
+  // -------------------------------------------------------------------------
+  // Speech-to-Text (Browser Native Web Speech API)
+  // -------------------------------------------------------------------------
+  let isListening = false;
+  let activeMicBtn = null;
+  let activeInput = null;
+  let masterVoiceEnabled = true; // Master audio switch controlled by top header toggle
+  let currentSpeakingBtn = null;
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  let recognition = null;
+
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+
+    recognition.onstart = () => {
+      isListening = true;
+      if (activeMicBtn) {
+        activeMicBtn.classList.add('is-recording');
+        activeMicBtn.innerHTML = '<i class="fas fa-stop"></i>';
+        activeMicBtn.setAttribute('title', 'Listening... Click to stop');
+      }
+      if (activeInput) {
+        activeInput.setAttribute('data-orig-placeholder', activeInput.placeholder);
+        activeInput.placeholder = '🎙️ Listening... Speak your question now...';
+      }
+    };
+
+    recognition.onresult = (event) => {
+      let interimTranscript = '';
+      let finalTranscript = '';
+
+      for (let i = event.resultIndex; i < event.results.length; ++i) {
+        if (event.results[i].isFinal) {
+          finalTranscript += event.results[i][0].transcript;
+        } else {
+          interimTranscript += event.results[i][0].transcript;
+        }
+      }
+
+      if (activeInput) {
+        activeInput.value = finalTranscript || interimTranscript;
+      }
+
+      if (finalTranscript.trim()) {
+        const queryToSend = finalTranscript.trim();
+        stopListening();
+        setTimeout(() => {
+          handleAiQuery(queryToSend, true); // isVoice = true
+          if (activeInput) activeInput.value = '';
+        }, 350);
+      }
+    };
+
+    recognition.onerror = (event) => {
+      console.warn('[Speech Recognition Error]:', event.error);
+      stopListening();
+    };
+
+    recognition.onend = () => {
+      stopListening();
+    };
+  }
+
+  function startListening(micBtn, inputEl) {
+    if (!SpeechRecognition) {
+      if (window.Swal) {
+        Swal.fire({
+          icon: 'info',
+          title: 'Voice Input Support',
+          text: 'Voice recognition is available in Google Chrome, Microsoft Edge, Brave, and other Chromium browsers.',
+          confirmButtonColor: '#f05736'
+        });
+      } else {
+        alert('Voice input is supported in Google Chrome, Microsoft Edge, Brave, and other Chromium browsers.');
+      }
+      return;
+    }
+
+    // Stop any ongoing speech first
+    stopSpeaking();
+
+    activeMicBtn = micBtn;
+    activeInput = inputEl;
+    try {
+      recognition.start();
+    } catch (err) {
+      console.warn('Recognition start error:', err);
+    }
+  }
+
+  function stopListening() {
+    isListening = false;
+    if (activeMicBtn) {
+      activeMicBtn.classList.remove('is-recording');
+      activeMicBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+      activeMicBtn.setAttribute('title', 'Speak question (Browser Mic)');
+      activeMicBtn = null;
+    }
+    if (activeInput) {
+      const orig = activeInput.getAttribute('data-orig-placeholder');
+      if (orig) activeInput.placeholder = orig;
+      activeInput = null;
+    }
+    if (recognition) {
+      try { recognition.stop(); } catch (_) {}
+    }
+  }
+
+  // Hook all mic buttons across input capsules
+  document.querySelectorAll('.chatGptMicBtn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const container = btn.closest('.chatgpt-input-container');
+      const input = container?.querySelector('input');
+
+      if (isListening && activeMicBtn === btn) {
+        stopListening();
+      } else {
+        stopListening();
+        startListening(btn, input);
+      }
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // Text-to-Speech (AI Talk Back / Voice Output)
+  // -------------------------------------------------------------------------
+  function cleanHtmlForSpeech(htmlStr) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = htmlStr;
+    tmp.querySelectorAll('button, script, style, .btn-open-booking').forEach(el => el.remove());
+    let text = tmp.innerText || tmp.textContent || '';
+    text = text.replace(/⚡|💼|🎯|🤝|💡|💀|🚀|✨|💻|🌐|📊|📈/g, '');
+    return text.trim();
+  }
+
+  function speakText(textToSpeak, triggerBtn = null) {
+    // If Master Voice switch is OFF, strictly do not play audio
+    if (!masterVoiceEnabled || !window.speechSynthesis) return;
+
+    window.speechSynthesis.cancel(); // Cancel prior speech
+
+    if (currentSpeakingBtn) {
+      currentSpeakingBtn.classList.remove('is-speaking');
+      currentSpeakingBtn.innerHTML = '<i class="fas fa-volume-high"></i> <span class="small" style="font-size:0.68rem;">Listen</span>';
+      currentSpeakingBtn.setAttribute('title', 'Listen to AI voice reply');
+      currentSpeakingBtn = null;
+    }
+
+    const plainText = cleanHtmlForSpeech(textToSpeak);
+    if (!plainText) return;
+
+    const utterance = new SpeechSynthesisUtterance(plainText);
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+
+    // Pick a natural English voice
+    const voices = window.speechSynthesis.getVoices();
+    const naturalVoice = voices.find(v => (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha') || v.name.includes('Jenny') || v.name.includes('David')) && v.lang.startsWith('en')) || voices.find(v => v.lang.startsWith('en'));
+    if (naturalVoice) utterance.voice = naturalVoice;
+
+    if (triggerBtn) {
+      currentSpeakingBtn = triggerBtn;
+      triggerBtn.classList.add('is-speaking');
+      triggerBtn.innerHTML = '<i class="fas fa-volume-high text-accent"></i> <div class="speak-equalizer"><span></span><span></span><span></span></div> <span class="small fw-bold text-accent" style="font-size:0.68rem;">Stop</span>';
+      triggerBtn.setAttribute('title', 'Speaking... Click to Stop');
+    }
+
+    utterance.onend = () => {
+      if (triggerBtn) {
+        triggerBtn.classList.remove('is-speaking');
+        triggerBtn.innerHTML = '<i class="fas fa-volume-high"></i> <span class="small" style="font-size:0.68rem;">Listen</span>';
+        triggerBtn.setAttribute('title', 'Listen to AI voice reply');
+      }
+      currentSpeakingBtn = null;
+    };
+
+    utterance.onerror = () => {
+      if (triggerBtn) {
+        triggerBtn.classList.remove('is-speaking');
+        triggerBtn.innerHTML = '<i class="fas fa-volume-high"></i> <span class="small" style="font-size:0.68rem;">Listen</span>';
+        triggerBtn.setAttribute('title', 'Listen to AI voice reply');
+      }
+      currentSpeakingBtn = null;
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function stopSpeaking() {
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    if (currentSpeakingBtn) {
+      currentSpeakingBtn.classList.remove('is-speaking');
+      currentSpeakingBtn.innerHTML = '<i class="fas fa-volume-high"></i> <span class="small" style="font-size:0.68rem;">Listen</span>';
+      currentSpeakingBtn.setAttribute('title', 'Listen to AI voice reply');
+      currentSpeakingBtn = null;
+    }
+  }
+
+  // Master Voice Toggle Button in Modal Header
+  const voiceToggleBtn = document.getElementById('btnToggleVoiceReply');
+  voiceToggleBtn?.addEventListener('click', () => {
+    masterVoiceEnabled = !masterVoiceEnabled;
+    if (masterVoiceEnabled) {
+      voiceToggleBtn.classList.add('active');
+      const statusText = voiceToggleBtn.querySelector('.voice-status-text');
+      if (statusText) statusText.textContent = 'ON';
+      voiceToggleBtn.querySelector('i').className = 'fas fa-volume-high';
+      // Enable all speaker buttons visually
+      document.querySelectorAll('.btn-msg-speak').forEach(btn => {
+        btn.classList.remove('voice-muted');
+      });
+    } else {
+      voiceToggleBtn.classList.remove('active');
+      const statusText = voiceToggleBtn.querySelector('.voice-status-text');
+      if (statusText) statusText.textContent = 'OFF';
+      voiceToggleBtn.querySelector('i').className = 'fas fa-volume-xmark';
+      stopSpeaking(); // Immediately silence all audio
+      // Mark all speaker buttons visually muted
+      document.querySelectorAll('.btn-msg-speak').forEach(btn => {
+        btn.classList.add('voice-muted');
+      });
+    }
+  });
+
+  // Stop active speech or mic when modal closes
+  modalEl.addEventListener('hidden.bs.modal', () => {
+    stopListening();
+    stopSpeaking();
+  });
+
+  // Handle all prompt inputs and send buttons across panes (text mode: isVoice = false)
   document.querySelectorAll('.chatGptSendBtn, #chatGptSendBtn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const container = e.target.closest('.chatgpt-input-container');
       const input = container?.querySelector('input');
       const q = input?.value || '';
       if (q.trim()) {
-        handleAiQuery(q);
+        handleAiQuery(q, false);
         if (input) input.value = '';
       }
     });
@@ -1178,18 +1449,18 @@ function initAiKnowledgeHub() {
         e.preventDefault();
         const q = input.value || '';
         if (q.trim()) {
-          handleAiQuery(q);
+          handleAiQuery(q, false);
           input.value = '';
         }
       }
     });
   });
 
-  // Handle all starter prompt chips and tags
+  // Handle all starter prompt chips and tags (text mode: isVoice = false)
   document.querySelectorAll('.chatgpt-welcome-chip, .chatgpt-prompt-chip, .chatgpt-tag-btn').forEach((chip) => {
     chip.addEventListener('click', () => {
       const prompt = chip.getAttribute('data-prompt') || chip.textContent;
-      handleAiQuery(prompt);
+      handleAiQuery(prompt, false);
     });
   });
 
