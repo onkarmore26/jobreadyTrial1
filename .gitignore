@@ -1,4 +1,3 @@
-.backup_base2/
-.backup_stage*/
-.backup_*
 node_modules/
+.DS_Store
+Thumbs.db
